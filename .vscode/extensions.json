@@ -8,6 +8,11 @@
     "ms-azuretools.vscode-docker",
     "ms-playwright.playwright",
     "Supabase.vscode-supabase-extension",
-    "Supabase.postgrestools"
+    "Supabase.postgrestools",
+    "GitHub.vscode-pull-request-github",
+    "eamodio.gitlens",
+    "usernamehw.errorlens",
+    "redhat.vscode-yaml",
+    "tamasfe.even-better-toml"
   ]
 }

@@ -18,7 +18,7 @@ Open Extensions and install workspace recommendations. Main groups:
 - Local infrastructure: Docker extension.
 - UI validation: Playwright extension.
 
-Vercel's Copilot agent plugin can be added from the Extensions view by searching @agentPlugins vercel. Vercel MCP is already described in .vscode/mcp.json.
+Vercel's Copilot agent plugin can be added from the Extensions view by searching @agentPlugins vercel. Vercel MCP is already described in the workspace-root .mcp.json. To add Vercel's Copilot skills/plugin, open Extensions and search for @agentPlugins vercel.
 
 ## 3. Install local tools
 
@@ -67,7 +67,7 @@ Build a local code graph:
 pnpm graph:extract
 ~~~
 
-The graph is written under graphify-out/, which is ignored by Git. The workspace MCP configuration launches graphify-mcp and reads this local graph. No Graphify Cloud account is required for this local workflow.
+The graph is written under graphify-out/, which is ignored by Git. The workspace-root .mcp.json launches graphify-mcp with graphify-out/graph.json and reads this local graph. No Graphify Cloud account is required for this local workflow.
 
 If PowerShell cannot find graphify or graphify-mcp, run uv tool update-shell, restart VS Code and open a fresh terminal.
 
@@ -75,18 +75,18 @@ If PowerShell cannot find graphify or graphify-mcp, run uv tool update-shell, re
 
 ## 4. MCP connections
 
-The workspace includes these server definitions in .vscode/mcp.json:
+The repository includes a portable Copilot MCP configuration in the workspace-root .mcp.json. Current VS Code/Copilot sessions read the mcpServers format there; do not add new servers to the deprecated .vscode/mcp.json editor-managed format.
 
 | Server | Purpose | Connection |
 |---|---|---|
-| graphify-local | Local code graph, callers, dependencies and impact | Local stdio process |
-| supabase-local | Inspect local database and migrations | Local Supabase MCP at 127.0.0.1:54321 |
-| supabase-cloud-readonly | Inspect linked cloud Supabase projects | Official hosted MCP, read-only |
+| graphifyLocal | Local code graph, callers, dependencies and impact | Local stdio process; graph must exist first |
+| supabaseLocal | Inspect local database and migrations | Local Supabase MCP at 127.0.0.1:54321 |
+| supabaseCloudReadOnly | Inspect linked cloud Supabase projects | Official hosted MCP, read-only |
 | vercel | Inspect Vercel projects, deployments and logs | Official hosted MCP with OAuth |
 
-In VS Code, open the Command Palette and use **MCP: List Servers** to start each server. Authenticate Vercel in the browser when prompted. The local Supabase server becomes available after pnpm db:start.
+In VS Code, use **Chat: Open Customizations → MCP Servers** in the Copilot harness. The workspace-root .mcp.json destination is currently gated by the experimental setting chat.mcp.workspaceRootConfig.enabled; enable that setting if VS Code does not offer the workspace file. Authenticate Vercel in the browser when prompted. Supabase local MCP becomes available after pnpm db:start. Build graphify-out/graph.json before starting graphifyLocal.
 
-The cloud Supabase server is configured read-only by default. Do not remove that restriction until a specific, reviewed migration requires a cloud write and the intended project/environment is confirmed.
+The hosted Supabase MCP server is configured read-only by default. Do not remove that restriction until a specific, reviewed migration requires a cloud write and the intended project/environment is confirmed.
 
 Never put API keys, database passwords, OAuth tokens, Vercel tokens or Supabase secret keys in the MCP configuration. Providers handle authentication through their supported sign-in flows.
 

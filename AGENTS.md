@@ -218,6 +218,6 @@ The accepted implementation baseline is documented in docs/decisions/ADR-0003-TE
 - Do not treat a browser redirect as proof of AirCash payment. Verify payment status server-side and make callbacks idempotent.
 - Use Supabase Queues for durable asynchronous work when implemented. Queue handlers must be retry-safe and idempotent. Do not assume a Vercel Function is an always-running worker.
 - Use Graphify's local code graph to understand callers, dependencies and change impact before broad refactors. Build/refresh it with graphify extract . --code-only; generated graph files are local and ignored by Git.
-- Vercel, Supabase and Graphify MCP servers may be available in .vscode/mcp.json. Review each requested action. Supabase cloud MCP is read-only by default; apply cloud changes only through a reviewed migration and an explicitly authorized deployment step.
+- Vercel, Supabase and Graphify MCP servers may be available in the workspace-root .mcp.json using the portable mcpServers format. Review each requested action. Supabase cloud MCP is read-only by default; apply cloud changes only through a reviewed migration and an explicitly authorized deployment step.
 - Provider authentication is per developer. Never place OAuth credentials, access tokens, database passwords or deployment secrets in .vscode/mcp.json, repository files or agent prompts.
 - Before deployment or destructive database actions, inspect the target project, branch, environment and migration diff. Production changes require explicit human approval.
