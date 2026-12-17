@@ -42,7 +42,15 @@ data/
 volumes/
 
 # Editors and operating systems
-.vscode/
+.vscode/*.local.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# Provider and local tooling state
+.vercel/
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+graphify-out/
+.graphify/

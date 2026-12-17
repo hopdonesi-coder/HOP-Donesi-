@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "HOP: Start HOP KUPAC",
+      "type": "shell",
+      "command": "pnpm dev:customer",
+      "problemMatcher": []
+    },
+    {
+      "label": "HOP: Start HOP API",
+      "type": "shell",
+      "command": "pnpm dev:api",
+      "problemMatcher": []
+    },
+    {
+      "label": "Supabase: Start local stack",
+      "type": "shell",
+      "command": "pnpm db:start",
+      "problemMatcher": []
+    },
+    {
+      "label": "Supabase: Reset local database",
+      "type": "shell",
+      "command": "pnpm db:reset",
+      "problemMatcher": []
+    },
+    {
+      "label": "Graphify: Extract code graph",
+      "type": "shell",
+      "command": "pnpm graph:extract",
+      "problemMatcher": []
+    },
+    {
+      "label": "HOP: Typecheck all apps and packages",
+      "type": "shell",
+      "command": "pnpm typecheck",
+      "problemMatcher": []
+    },
+    {
+      "label": "HOP: Build all apps and packages",
+      "type": "shell",
+      "command": "pnpm build",
+      "problemMatcher": []
+    }
+  ]
+}
