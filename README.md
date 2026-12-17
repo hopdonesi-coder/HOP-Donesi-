@@ -56,7 +56,7 @@ pnpm dev:admin
 pnpm dev:web
 ~~~
 
-Run all five web apps in parallel:
+Run all five frontends and the HOP API in parallel:
 
 ~~~powershell
 pnpm dev:all

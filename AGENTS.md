@@ -37,7 +37,7 @@ pnpm dev:partner
 pnpm dev:driver
 pnpm dev:admin
 pnpm dev:web
-pnpm dev:all             # run all five Next.js apps in parallel
+pnpm dev:all             # run the five frontends and HOP API in parallel
 pnpm typecheck
 pnpm build
 ```
