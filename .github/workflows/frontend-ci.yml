@@ -1,4 +1,4 @@
-name: Frontend CI
+name: Workspace CI
 
 on:
   push:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Typecheck and build all web apps
+    name: Typecheck and build all applications
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
