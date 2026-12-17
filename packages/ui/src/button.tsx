@@ -9,7 +9,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 export function Button({ variant = "primary", className = "", ...props }: ButtonProps) {
   return (
     <button
-      className={\`hop-button hop-button--\${variant} \${className}\`.trim()}
+      className={"hop-button hop-button--" + variant + " " + className}
       {...props}
     />
   );
