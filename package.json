@@ -19,9 +19,10 @@
     "typecheck": "pnpm --recursive --if-present typecheck",
     "db:login": "pnpm exec supabase login",
     "db:link": "pnpm exec supabase link",
-    "db:push": "pnpm exec supabase db push",
+    "db:push": "pnpm exec supabase db push --remote",
     "db:types": "node scripts/generate-db-types.mjs",
-    "graph:extract": "graphify extract . --code-only"
+    "graph:extract": "graphify extract . --code-only",
+    "db:dry-run": "pnpm exec supabase db push --remote --dry-run"
   },
   "devDependencies": {
     "@types/node": "^22.16.0",
