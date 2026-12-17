@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@12.0.0",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.16.0"
   },
   "scripts": {
     "dev": "pnpm dev:customer",
@@ -13,14 +13,27 @@
     "dev:driver": "pnpm --filter @hop/driver dev",
     "dev:admin": "pnpm --filter @hop/admin dev",
     "dev:web": "pnpm --filter @hop/web dev",
+    "dev:api": "pnpm --filter @hop/api dev",
     "dev:all": "pnpm --parallel --filter \"./apps/*\" dev",
     "build": "pnpm --recursive --if-present build",
-    "typecheck": "pnpm --recursive --if-present typecheck"
+    "typecheck": "pnpm --recursive --if-present typecheck",
+    "db:login": "pnpm exec supabase login",
+    "db:link": "pnpm exec supabase link",
+    "db:push": "pnpm exec supabase db push --remote",
+    "db:types": "node scripts/generate-db-types.mjs",
+    "graph:extract": "graphify extract . --code-only",
+    "db:dry-run": "pnpm exec supabase db push --remote --dry-run"
   },
   "devDependencies": {
     "@types/node": "^22.16.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "supabase": "3.7.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "supabase"
+    ]
   }
 }

@@ -37,7 +37,7 @@ pnpm dev:partner
 pnpm dev:driver
 pnpm dev:admin
 pnpm dev:web
-pnpm dev:all             # run all five Next.js apps in parallel
+pnpm dev:all             # run the five frontends and HOP API in parallel
 pnpm typecheck
 pnpm build
 ```
@@ -201,3 +201,34 @@ When instructions appear to conflict, do not silently invent a resolution. Inspe
 - `docs/decisions/` — architecture decisions and unresolved technology choices.
 
 If a requested feature requires a new business or architecture decision, identify the decision and its implications before implementing assumptions as permanent behaviour.
+
+
+## 12. Approved platform baseline and backend rules
+
+The accepted implementation baseline is documented in docs/decisions/ADR-0003-TECH-STACK-PENDING.md and docs/architecture/PLATFORM_STACK.md.
+
+- Deploy the five existing Next.js interfaces and apps/api as separate Vercel projects. Each Vercel project must use its matching apps/* root directory and include the shared pnpm workspace sources it depends on.
+- Supabase is the managed PostgreSQL and authentication platform. Keep schema changes in timestamped supabase/migrations/*.sql files; never make an untracked Dashboard-only schema change.
+- Run Supabase locally with pnpm db:start and Docker Desktop. Use pnpm db:reset to verify migrations and synthetic seed data.
+- Keep database access in backend/server modules. Frontend apps must call typed API contracts; do not import database clients or query tables directly from UI components.
+- Every table exposed through the Supabase Data API must have explicit grants and Row Level Security policies. Review policy behaviour for anonymous, customer, partner-member, driver and platform-admin access.
+- Never expose a Supabase secret key or legacy service-role key to a browser bundle. Public publishable keys may be client-visible; privileged keys are server-only and must be justified per operation.
+- Keep checkout, parent-order/suborder creation, order transitions, payment state and ledger postings inside server-controlled application services and database transactions.
+- Use integer minor currency units or exact numeric types. Do not use floating-point arithmetic for monetary values.
+- Do not treat a browser redirect as proof of AirCash payment. Verify payment status server-side and make callbacks idempotent.
+- Use Supabase Queues for durable asynchronous work when implemented. Queue handlers must be retry-safe and idempotent. Do not assume a Vercel Function is an always-running worker.
+- Use Graphify's local code graph to understand callers, dependencies and change impact before broad refactors. Build/refresh it with graphify extract . --code-only; generated graph files are local and ignored by Git.
+- Vercel, Supabase and Graphify MCP servers may be available in the workspace-root .mcp.json using the portable mcpServers format. Review each requested action. Supabase cloud MCP is read-only by default; apply cloud changes only through a reviewed migration and an explicitly authorized deployment step.
+- Provider authentication is per developer. Never place OAuth credentials, access tokens, database passwords or deployment secrets in .mcp.json, repository files or agent prompts.
+- Before deployment or destructive database actions, inspect the target project, branch, environment and migration diff. Production changes require explicit human approval.
+
+
+## 13. No-Docker hosted Supabase workflow
+
+- Docker Desktop is not required and must not be included in setup instructions or workspace prerequisites.
+- Use a dedicated hosted Supabase Development project for developer database work; keep Staging and Production in separate projects.
+- Do not use `supabase start`, `supabase stop`, `supabase status`, or `supabase db reset` in this workflow.
+- Authenticate using `pnpm db:login`, link only the Development project using `pnpm db:link`, review pending migrations with `supabase db push --remote --dry-run`, verify the displayed target, then apply with `pnpm db:push` only after explicit human approval. Never pass `--yes` unless the user explicitly approves that exact target and migration.
+- `pnpm db:push` changes the linked remote database. Confirm the linked project ref and environment before every push. Production changes require explicit release approval.
+- Generate types from the linked database with `pnpm db:types`; do not claim type generation or cloud connectivity until the command succeeds.
+- Keep local project-link metadata and all credentials out of Git. Never place passwords or tokens in agent prompts or MCP JSON.

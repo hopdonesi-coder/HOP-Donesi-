@@ -56,7 +56,7 @@ pnpm dev:admin
 pnpm dev:web
 ~~~
 
-Run all five web apps in parallel:
+Run all five frontends and the HOP API in parallel:
 
 ~~~powershell
 pnpm dev:all
@@ -69,7 +69,7 @@ pnpm typecheck
 pnpm build
 ~~~
 
-The first install creates pnpm-lock.yaml; commit that generated lockfile before enabling frozen-lockfile CI.
+The first install creates pnpm-lock.yaml; commit that generated lockfile before enabling frozen-lockfile CI. Docker Desktop is not required for this workspace.
 
 ## Current prototype status
 
@@ -77,7 +77,7 @@ The first install creates pnpm-lock.yaml; commit that generated lockfile before 
 
 **HOP PARTNER / HOP DRIVER / HOP ADMIN / HOP WEB:** Next.js App Router foundations are initialized with role-specific placeholder screens and shared HOP CLUB styling.
 
-**Backend:** API, database, identity, payments, delivery dispatch and financial ledger are not yet implemented or connected. No real customer information or payment is processed by these screens.
+**Backend baseline:** the API application scaffold and hosted Supabase migration foundation are present. Production business modules, authentication flows, order persistence, payment processing, delivery dispatch and financial ledger are not yet implemented or connected. No real customer information or payment is processed by the prototype.
 
 ## Current product baseline
 
@@ -97,10 +97,11 @@ Read the [Product Overview](docs/product/PRODUCT_OVERVIEW.md), [Core Business Ru
 
 ## Repository map
 
-- apps/: five Next.js interfaces, plus the future API and worker.
+- apps/: five Next.js interfaces, the central API application and the future background-job adapter.
 - packages/: reusable UI, design tokens, contracts, API client, domain, database and integrations.
 - brand/: HOP CLUB guidelines and assets.
 - infra/: local development, cloud deployment and operations.
+- supabase/: versioned PostgreSQL migrations, local configuration and synthetic seed data.
 - docs/: product, architecture, decisions and operating procedures.
 - tests/: cross-application integration and end-to-end test plans.
 - .github/: contribution templates and repository governance.
@@ -122,3 +123,38 @@ Read the [Product Overview](docs/product/PRODUCT_OVERVIEW.md), [Core Business Ru
 - [ADR-0002: Modular Monolith](docs/decisions/ADR-0002-MODULAR-MONOLITH.md)
 - [ADR-0003: Backend / Full Technology Baseline](docs/decisions/ADR-0003-TECH-STACK-PENDING.md)
 - [ADR-0004: Next.js Frontend Platform](docs/decisions/ADR-0004-NEXTJS-FRONTEND.md)
+
+
+## Approved platform baseline (2026-12-18)
+
+- **Source control and CI:** GitHub.
+- **Workspace:** VS Code, pnpm workspaces and Node.js 22.16.0.
+- **Frontend:** the five existing Next.js App Router applications.
+- **Central backend:** apps/api, a Next.js App Router API application that hosts the modular monolith's HTTP boundary.
+- **Database and identity platform:** Supabase managed PostgreSQL and Supabase Auth. Schema changes are versioned under supabase/migrations.
+- **Deployment:** six independently configured Vercel projects (five interfaces plus HOP API), each rooted at its own apps/* directory.
+- **Background jobs:** use durable Supabase Queues for asynchronous work; do not deploy an always-running Node process as a Vercel Function.
+- **Codebase graph:** local Graphify CLI/MCP is the default for private local analysis. Graphify Cloud is optional and requires repository indexing.
+
+This foundation does not mean that hosted Supabase or Vercel projects have been provisioned. Add credentials only to local secret files or provider environment-variable settings.
+
+### Hosted backend setup (no Docker)
+
+Create a dedicated Supabase Development project, then run:
+
+~~~powershell
+pnpm install
+pnpm db:login
+pnpm db:link
+pnpm exec supabase link <DEVELOPMENT_PROJECT_REF>
+pnpm exec supabase migration list
+pnpm exec supabase db push --remote --dry-run
+pnpm db:push
+pnpm db:types
+pnpm dev:api
+pnpm graph:extract
+~~~
+
+Confirm the linked project is Development before every `db:push`. See [VS Code workspace setup](docs/operations/VS_CODE_WORKSPACE.md) for details.
+
+See [VS Code workspace setup](docs/operations/VS_CODE_WORKSPACE.md), [Vercel deployment](docs/operations/VERCEL_DEPLOYMENT.md) and [platform stack](docs/architecture/PLATFORM_STACK.md).

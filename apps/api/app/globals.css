@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f8f7fb;
+  color: #17123b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  padding: 3rem 1.5rem;
+}
+
+main {
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  padding: 2rem;
+  border: 1px solid #e8e4ef;
+  border-radius: 1rem;
+  background: #ffffff;
+}
+
+h1 {
+  margin-top: 0;
+  color: #17123b;
+}
+
+code {
+  border-radius: 0.3rem;
+  background: #f1edf7;
+  padding: 0.15rem 0.35rem;
+}

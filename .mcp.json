@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "graphifyLocal": {
+      "type": "stdio",
+      "command": "graphify-mcp",
+      "args": [
+        "graphify-out/graph.json"
+      ],
+      "tools": [
+        "*"
+      ]
+    },
+    "supabaseCloudReadOnly": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?read_only=true",
+      "tools": [
+        "*"
+      ]
+    },
+    "vercel": {
+      "type": "http",
+      "url": "https://mcp.vercel.com",
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}

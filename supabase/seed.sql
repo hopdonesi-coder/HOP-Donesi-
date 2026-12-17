@@ -1,0 +1,3 @@
+-- Synthetic local seed data only.
+-- Add demo fixtures after the product schema and RLS policies are approved.
+-- Never insert real customer, partner, address or payment data here.

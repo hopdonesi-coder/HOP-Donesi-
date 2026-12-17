@@ -1,34 +1,44 @@
-# ADR-0003: Technology Baseline
+# ADR-0003: Technology and Platform Baseline
 
-- Status: Proposed; not yet approved
-- Date: 2026-12-16
+- Status: Accepted
+- Date: 2026-12-18
 
 ## Context
 
-A durable repository structure is required now, but programming language, frontend frameworks, backend framework, database platform, cloud services and deployment model must not be silently inferred from folder names.
+HOP Donesi is a TypeScript monorepo with five Next.js interfaces and one central API. The developer workstation is Windows 10 and the user has explicitly chosen not to use Docker Desktop.
 
-## Recommended baseline for evaluation
+## Decision
 
-Evaluate a TypeScript-centered stack with:
-- a workspace-aware package manager and monorepo task runner;
-- web apps sharing typed contracts and design tokens;
-- a mobile-capable approach for customer/driver experiences where native device capabilities justify it;
-- a modular backend API and background worker;
-- PostgreSQL, with PostGIS evaluated for service zones and routing;
-- automated unit, integration and end-to-end testing;
-- containerized local development and the selected cloud direction documented separately.
+### Application platform
+- TypeScript, Next.js App Router, React and pnpm workspaces.
+- Five independent frontends plus one central Next.js API application.
+- Modular monolith with a shared domain model and typed API contracts.
 
-This is a recommendation for review, not an implemented or approved technology selection.
+### Database and identity
+- Supabase managed PostgreSQL is the system of record.
+- Supabase Auth provides identity and sessions.
+- Hosted Supabase projects are used for Development, Staging and Production.
+- Docker Desktop and the local Supabase container stack are not part of the development workflow.
+- Schema changes are committed as timestamped SQL migrations under supabase/migrations.
+- Developers authenticate with Supabase CLI, link the Development project, review pending migrations and apply them with supabase db push.
+- TypeScript database types are generated from the linked hosted Development project.
+- Row Level Security and explicit grants are required for exposed tables.
 
-## Approval checklist
+### Deployment
+- Six independent Vercel projects deploy from the same GitHub monorepo.
+- Each Vercel project uses its corresponding apps/* Root Directory.
+- GitHub Actions validate typecheck and builds.
 
-Compare options against:
-1. Solo-developer productivity on Windows 10.
-2. Customer and driver mobile requirements.
-3. Partner/admin responsive web requirements.
-4. AirCash integration feasibility and SDK support.
-5. Geospatial coverage and route calculation.
-6. Deployment, managed database, backups and operating cost.
-7. Testing, security updates and maintainability.
+### Developer tooling
+- VS Code, Graphify local CLI/MCP, Supabase CLI and Vercel MCP.
+- No provider secrets or credentials are committed.
 
-Record final choices and rejected alternatives in this ADR or superseding ADRs. Do not commit framework-specific setup files until the baseline is approved.
+## Consequences
+- No Docker Desktop installation or local Supabase containers are required.
+- Development database changes are applied to a hosted Development database and must be reviewed before push.
+- Developers need network access and a Supabase account/project for schema-dependent work.
+- Development data must be synthetic and must never contain production customer information.
+- Staging and Production changes require explicit release review.
+
+## Not decided
+Subscription billing, AirCash provider details, package pricing, delivery coverage, routing provider, legal retention requirements and final financial ledger design remain separate decisions.
