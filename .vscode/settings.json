@@ -21,5 +21,6 @@
     "**/.next": true,
     "**/graphify-out": true,
     "**/.vercel": true
-  }
+  },
+  "chat.mcp.workspaceRootConfig.enabled": true
 }

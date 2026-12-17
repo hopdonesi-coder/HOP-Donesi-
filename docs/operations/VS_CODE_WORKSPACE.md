@@ -18,7 +18,7 @@ Open Extensions and install workspace recommendations. Main groups:
 - Local infrastructure: Docker extension.
 - UI validation: Playwright extension.
 
-Vercel's Copilot agent plugin can be added from the Extensions view by searching @agentPlugins vercel. Vercel MCP is already described in the workspace-root .mcp.json. To add Vercel's Copilot skills/plugin, open Extensions and search for @agentPlugins vercel.
+Vercel's Copilot agent plugin can be added from the Extensions view by searching @agentPlugins vercel. It adds up-to-date Vercel and Next.js deployment guidance for Copilot.
 
 ## 3. Install local tools
 
@@ -48,7 +48,7 @@ The first local start downloads Supabase development images. The local stack is 
 
 ### Graphify local code graph
 
-Install uv (Windows):
+Graphify requires Python 3.11.5 or newer. Install uv (Windows):
 
 ~~~powershell
 winget install astral-sh.uv
@@ -67,7 +67,7 @@ Build a local code graph:
 pnpm graph:extract
 ~~~
 
-The graph is written under graphify-out/, which is ignored by Git. The workspace-root .mcp.json launches graphify-mcp with graphify-out/graph.json and reads this local graph. No Graphify Cloud account is required for this local workflow.
+The graph is written under graphify-out/, which is ignored by Git. The workspace-root .mcp.json starts graphify-mcp with graphify-out/graph.json. Build the graph before starting this MCP server. The local CLI and MCP server read local files; no Graphify Cloud account or remote repository indexing is required.
 
 If PowerShell cannot find graphify or graphify-mcp, run uv tool update-shell, restart VS Code and open a fresh terminal.
 
@@ -75,7 +75,7 @@ If PowerShell cannot find graphify or graphify-mcp, run uv tool update-shell, re
 
 ## 4. MCP connections
 
-The repository includes a portable Copilot MCP configuration in the workspace-root .mcp.json. Current VS Code/Copilot sessions read the mcpServers format there; do not add new servers to the deprecated .vscode/mcp.json editor-managed format.
+The repository includes a portable Copilot MCP configuration in the workspace-root .mcp.json. Current VS Code/Copilot sessions read the mcpServers format there; do not add new servers to the deprecated .vscode/mcp.json editor-managed format. The recommended workspace settings enable the experimental workspace-root MCP option.
 
 | Server | Purpose | Connection |
 |---|---|---|
@@ -84,7 +84,7 @@ The repository includes a portable Copilot MCP configuration in the workspace-ro
 | supabaseCloudReadOnly | Inspect linked cloud Supabase projects | Official hosted MCP, read-only |
 | vercel | Inspect Vercel projects, deployments and logs | Official hosted MCP with OAuth |
 
-In VS Code, use **Chat: Open Customizations → MCP Servers** in the Copilot harness. The workspace-root .mcp.json destination is currently gated by the experimental setting chat.mcp.workspaceRootConfig.enabled; enable that setting if VS Code does not offer the workspace file. Authenticate Vercel in the browser when prompted. Supabase local MCP becomes available after pnpm db:start. Build graphify-out/graph.json before starting graphifyLocal.
+In VS Code, select the Copilot harness, then use **Chat: Open Customizations → MCP Servers** to inspect and authorize the servers. The repository enables chat.mcp.workspaceRootConfig.enabled; this workspace-root configuration capability is experimental in current VS Code builds. Review and trust every server before allowing its tools. Authenticate Vercel in the browser when prompted. Supabase local MCP becomes available after pnpm db:start. Build graphify-out/graph.json before starting graphifyLocal.
 
 The hosted Supabase MCP server is configured read-only by default. Do not remove that restriction until a specific, reviewed migration requires a cloud write and the intended project/environment is confirmed.
 
