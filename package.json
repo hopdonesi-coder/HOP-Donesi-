@@ -15,7 +15,14 @@
     "dev:web": "pnpm --filter @hop/web dev",
     "dev:all": "pnpm --parallel --filter \"./apps/*\" dev",
     "build": "pnpm --recursive --if-present build",
-    "typecheck": "pnpm --recursive --if-present typecheck"
+    "typecheck": "pnpm --recursive --if-present typecheck",
+    "dev:api": "pnpm --filter @hop/api dev",
+    "db:start": "npx supabase start",
+    "db:stop": "npx supabase stop",
+    "db:reset": "npx supabase db reset",
+    "db:status": "npx supabase status",
+    "db:types": "node scripts/generate-db-types.mjs",
+    "graph:extract": "graphify extract . --code-only"
   },
   "devDependencies": {
     "@types/node": "^22.16.0",
