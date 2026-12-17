@@ -56,7 +56,7 @@ Then authenticate and link this repository to the Development project:
 
 ```powershell
 pnpm db:login
-pnpm db:link
+pnpm exec supabase link <DEVELOPMENT_PROJECT_REF>
 ```
 
 When prompted, select or enter the Development project's project reference and database password. The CLI stores project linkage in local ignored configuration; never commit access tokens or database passwords.
@@ -65,6 +65,7 @@ Apply the reviewed migrations to the linked Development database:
 
 ```powershell
 pnpm exec supabase migration list
+pnpm exec supabase db push --remote --dry-run
 pnpm db:push
 ```
 

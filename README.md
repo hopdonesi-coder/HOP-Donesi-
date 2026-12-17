@@ -146,7 +146,9 @@ Create a dedicated Supabase Development project, then run:
 pnpm install
 pnpm db:login
 pnpm db:link
+pnpm exec supabase link <DEVELOPMENT_PROJECT_REF>
 pnpm exec supabase migration list
+pnpm exec supabase db push --remote --dry-run
 pnpm db:push
 pnpm db:types
 pnpm dev:api

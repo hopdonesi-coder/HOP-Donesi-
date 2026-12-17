@@ -228,7 +228,7 @@ The accepted implementation baseline is documented in docs/decisions/ADR-0003-TE
 - Docker Desktop is not required and must not be included in setup instructions or workspace prerequisites.
 - Use a dedicated hosted Supabase Development project for developer database work; keep Staging and Production in separate projects.
 - Do not use `supabase start`, `supabase stop`, `supabase status`, or `supabase db reset` in this workflow.
-- Authenticate using `pnpm db:login`, link only the Development project using `pnpm db:link`, review pending migrations, then apply with `pnpm db:push`.
+- Authenticate using `pnpm db:login`, link only the Development project using `pnpm db:link`, review pending migrations with `supabase db push --remote --dry-run`, verify the displayed target, then apply with `pnpm db:push` only after explicit human approval. Never pass `--yes` unless the user explicitly approves that exact target and migration.
 - `pnpm db:push` changes the linked remote database. Confirm the linked project ref and environment before every push. Production changes require explicit release approval.
 - Generate types from the linked database with `pnpm db:types`; do not claim type generation or cloud connectivity until the command succeeds.
 - Keep local project-link metadata and all credentials out of Git. Never place passwords or tokens in agent prompts or MCP JSON.

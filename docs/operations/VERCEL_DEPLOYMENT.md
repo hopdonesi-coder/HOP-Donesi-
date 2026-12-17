@@ -56,7 +56,7 @@ Do not run an always-on Node worker inside a Vercel Function. Use Supabase Queue
 
 - Confirm the target Vercel project, Git branch and deployment environment.
 - Confirm that the app is configured with the matching Supabase environment.
-- Review SQL migration diffs and the target database before applying migrations.
+- Review SQL migration diffs and run `supabase db push --remote --dry-run`. Confirm the displayed target is the intended environment before applying migrations.
 - Verify environment variables without printing secret values.
 - Run pnpm typecheck and pnpm build.
 - Deploy and test Preview.
