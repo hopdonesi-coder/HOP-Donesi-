@@ -221,3 +221,14 @@ The accepted implementation baseline is documented in docs/decisions/ADR-0003-TE
 - Vercel, Supabase and Graphify MCP servers may be available in the workspace-root .mcp.json using the portable mcpServers format. Review each requested action. Supabase cloud MCP is read-only by default; apply cloud changes only through a reviewed migration and an explicitly authorized deployment step.
 - Provider authentication is per developer. Never place OAuth credentials, access tokens, database passwords or deployment secrets in .mcp.json, repository files or agent prompts.
 - Before deployment or destructive database actions, inspect the target project, branch, environment and migration diff. Production changes require explicit human approval.
+
+
+## 13. No-Docker hosted Supabase workflow
+
+- Docker Desktop is not required and must not be included in setup instructions or workspace prerequisites.
+- Use a dedicated hosted Supabase Development project for developer database work; keep Staging and Production in separate projects.
+- Do not use `supabase start`, `supabase stop`, `supabase status`, or `supabase db reset` in this workflow.
+- Authenticate using `pnpm db:login`, link only the Development project using `pnpm db:link`, review pending migrations, then apply with `pnpm db:push`.
+- `pnpm db:push` changes the linked remote database. Confirm the linked project ref and environment before every push. Production changes require explicit release approval.
+- Generate types from the linked database with `pnpm db:types`; do not claim type generation or cloud connectivity until the command succeeds.
+- Keep local project-link metadata and all credentials out of Git. Never place passwords or tokens in agent prompts or MCP JSON.

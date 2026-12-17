@@ -1,110 +1,106 @@
 # VS Code Workspace Setup — HOP Donesi
 
-The repository is configured for Visual Studio Code on Windows 10 with pnpm, Supabase CLI, local Graphify MCP and remote Vercel/Supabase MCP connections.
+Docker Desktop is not required or used by this workflow. HOP Donesi uses a hosted Supabase Development project for database development. Keep separate hosted projects for Staging and Production.
 
 ## 1. Open the repository
 
-Open the repository root folder in VS Code, not an individual app directory. Workspace settings, agent instructions and MCP definitions are stored under .vscode/.
+Open the repository root folder in VS Code. The workspace baseline is Node.js 22.16.0 and pnpm 12.
 
-The repository development baseline is Node.js 22.16.0 and pnpm 12.
+## 2. Install workspace tools
 
-## 2. Install recommended extensions
+Install Node.js 22.16.0 (or a compatible Node 22 release), then:
 
-Open Extensions and install workspace recommendations. Main groups:
-
-- TypeScript/React quality: ESLint, Prettier, EditorConfig.
-- AI development: GitHub Copilot and Copilot Chat.
-- Supabase: Supabase VS Code extension and Postgres language server.
-- Local infrastructure: Docker extension.
-- UI validation: Playwright extension.
-
-Vercel's Copilot agent plugin can be added from the Extensions view by searching @agentPlugins vercel. It adds up-to-date Vercel and Next.js deployment guidance for Copilot.
-
-## 3. Install local tools
-
-### Node and pnpm
-
-~~~powershell
-node --version
+```powershell
 npm install --global pnpm@12
-pnpm --version
 pnpm install
-~~~
+```
 
-The repository pins Node 22.16.0 in .node-version and .nvmrc.
+The Supabase CLI is pinned as a repository dev dependency (3.7.0). Verify it:
 
-### Docker Desktop and Supabase CLI
-
-Install Docker Desktop for Windows and keep it running when starting Supabase locally. The Supabase CLI is pinned as a repository dev dependency (3.7.0), with its build script explicitly approved in pnpm configuration. Run pnpm install from the repository root; no global CLI installation is required.
-
-~~~powershell
+```powershell
 pnpm exec supabase --version
-pnpm db:start
-pnpm db:status
-pnpm db:reset
-~~~
+```
 
-The first local start downloads Supabase development images. The local stack is for development only and must not be exposed publicly.
+Install Graphify locally:
 
-### Graphify local code graph
-
-Graphify requires Python 3.11.5 or newer. Install uv (Windows):
-
-~~~powershell
+```powershell
 winget install astral-sh.uv
-~~~
+```
 
-Open a new terminal, then install the official Graphify CLI with its MCP server extra:
+Open a new PowerShell terminal:
 
-~~~powershell
+```powershell
 uv tool install "graphifyy[mcp]"
 graphify --help
-~~~
-
-Build a local code graph:
-
-~~~powershell
 pnpm graph:extract
-~~~
+```
 
-The graph is written under graphify-out/, which is ignored by Git. The workspace-root .mcp.json starts graphify-mcp with graphify-out/graph.json. Build the graph before starting this MCP server. The local CLI and MCP server read local files; no Graphify Cloud account or remote repository indexing is required.
+Graphify builds a private local code graph in graphify-out/. The local MCP server reads that graph; no cloud code indexing is required.
 
-If PowerShell cannot find graphify or graphify-mcp, run uv tool update-shell, restart VS Code and open a fresh terminal.
+## 3. VS Code extensions and AI tools
 
-**Optional hosted alternative:** install the Graphify MCP Marketplace extension and index the GitHub repository in your Graphify workspace. This provides a hosted graph and cross-session/team features. It is separate from the local CLI; do not enable both connections under duplicate names. Review Graphify's data handling and plan before indexing private source code.
+Install the recommended extensions shown in the Extensions panel. They include TypeScript/React quality tools, GitHub Copilot, Supabase, Playwright and repository tooling.
 
-## 4. MCP connections
+The workspace-root .mcp.json defines:
+- graphifyLocal: local Graphify code graph.
+- supabaseCloudReadOnly: hosted Supabase MCP in read-only mode.
+- vercel: Vercel MCP with provider OAuth.
 
-The repository includes a portable Copilot MCP configuration in the workspace-root .mcp.json. Current VS Code/Copilot sessions read the mcpServers format there; do not add new servers to the deprecated .vscode/mcp.json editor-managed format. The recommended workspace settings enable the experimental workspace-root MCP option.
+The workspace-root MCP setting is experimental in current VS Code builds. In Copilot Chat, open **Chat: Open Customizations → MCP Servers**, review and authorize each server. Authenticate Vercel when prompted. Never put provider tokens or database passwords in .mcp.json.
 
-| Server | Purpose | Connection |
-|---|---|---|
-| graphifyLocal | Local code graph, callers, dependencies and impact | Local stdio process; graph must exist first |
-| supabaseLocal | Inspect local database and migrations | Local Supabase MCP at 127.0.0.1:54321 |
-| supabaseCloudReadOnly | Inspect linked cloud Supabase projects | Official hosted MCP, read-only |
-| vercel | Inspect Vercel projects, deployments and logs | Official hosted MCP with OAuth |
+## 4. Supabase hosted development setup — no Docker
 
-In VS Code, select the Copilot harness, then use **Chat: Open Customizations → MCP Servers** to inspect and authorize the servers. The repository enables chat.mcp.workspaceRootConfig.enabled; this workspace-root configuration capability is experimental in current VS Code builds. Review and trust every server before allowing its tools. Authenticate Vercel in the browser when prompted. Supabase local MCP becomes available after pnpm db:start. Build graphify-out/graph.json before starting graphifyLocal.
+Create a Supabase project named HOP Donesi Development in the Supabase Dashboard. Select a region appropriate for your users and keep the database password in a password manager. Do not use the production project for development.
 
-The hosted Supabase MCP server is configured read-only by default. Do not remove that restriction until a specific, reviewed migration requires a cloud write and the intended project/environment is confirmed.
+Then authenticate and link this repository to the Development project:
 
-Never put API keys, database passwords, OAuth tokens, Vercel tokens or Supabase secret keys in the MCP configuration. Providers handle authentication through their supported sign-in flows.
+```powershell
+pnpm db:login
+pnpm db:link
+```
 
-## 5. Start the applications
+When prompted, select or enter the Development project's project reference and database password. The CLI stores project linkage in local ignored configuration; never commit access tokens or database passwords.
 
-From the repository root:
+Apply the reviewed migrations to the linked Development database:
 
-~~~powershell
+```powershell
+pnpm exec supabase migration list
+pnpm db:push
+```
+
+Only run db:push after confirming that the linked project is the Development project and reviewing the pending SQL migrations. This command changes the linked remote database. Do not run it against Staging or Production without an explicit release review and approval.
+
+Generate TypeScript types from the linked remote database:
+
+```powershell
+pnpm db:types
+```
+
+After changing schema, create a new timestamped SQL migration under supabase/migrations, review it, then apply it to Development with db:push. Do not edit hosted schema manually in the Dashboard as the only record of a change.
+
+## 5. Environment variables
+
+Copy .env.example to .env.local (or the app-specific local env files described by Next.js) and set only the public Supabase project URL and publishable key for the Development project:
+
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+
+Privileged Supabase secret keys are server-only and must never be prefixed with NEXT_PUBLIC_. Do not commit .env.local. The API does not yet implement production authentication or database access, so adding credentials alone does not activate those features.
+
+## 6. Start the applications
+
+From the repository root, run each app in a separate terminal:
+
+```powershell
 pnpm dev:customer
 pnpm dev:partner
 pnpm dev:driver
 pnpm dev:admin
 pnpm dev:web
 pnpm dev:api
-~~~
+```
 
 Local URLs:
-
 - HOP KUPAC: http://localhost:3000
 - HOP PARTNER: http://localhost:3001
 - HOP DRIVER: http://localhost:3002
@@ -113,28 +109,12 @@ Local URLs:
 - HOP API: http://localhost:3005
 - API health: http://localhost:3005/api/v1/health
 
-## 6. Database workflow
+## 7. Validation
 
-~~~powershell
-pnpm db:start
-pnpm db:reset
-pnpm db:types
-~~~
-
-- Edit schema only through new SQL migration files in supabase/migrations.
-- Run pnpm db:reset after editing a migration to recreate the local database and apply migrations/seed data.
-- Generate TypeScript database types after the schema has been applied locally.
-- Review the diff and tests before any remote push.
-- Use separate Supabase projects for staging and production.
-
-The initial migration is deliberately limited to identity, partner tenant access and delivery addresses. Do not build frontend features against tables that do not exist yet.
-
-## 7. Quality commands
-
-~~~powershell
+```powershell
 pnpm typecheck
 pnpm build
 pnpm graph:extract
-~~~
+```
 
-Run the commands relevant to the change and report any command not executed. Never claim a remote provider connection or deployment succeeded unless it was actually verified.
+Run the commands relevant to the change and report any command not executed. Never claim that a cloud provider connection or deployment succeeded unless it was verified.

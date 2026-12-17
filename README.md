@@ -69,7 +69,7 @@ pnpm typecheck
 pnpm build
 ~~~
 
-The first install creates pnpm-lock.yaml; commit that generated lockfile before enabling frozen-lockfile CI.
+The first install creates pnpm-lock.yaml; commit that generated lockfile before enabling frozen-lockfile CI. Docker Desktop is not required for this workspace.
 
 ## Current prototype status
 
@@ -77,7 +77,7 @@ The first install creates pnpm-lock.yaml; commit that generated lockfile before 
 
 **HOP PARTNER / HOP DRIVER / HOP ADMIN / HOP WEB:** Next.js App Router foundations are initialized with role-specific placeholder screens and shared HOP CLUB styling.
 
-**Backend baseline:** the API application scaffold and local Supabase migration foundation are present. Production business modules, authentication flows, order persistence, payment processing, delivery dispatch and financial ledger are not yet implemented or connected. No real customer information or payment is processed by the prototype.
+**Backend baseline:** the API application scaffold and hosted Supabase migration foundation are present. Production business modules, authentication flows, order persistence, payment processing, delivery dispatch and financial ledger are not yet implemented or connected. No real customer information or payment is processed by the prototype.
 
 ## Current product baseline
 
@@ -138,24 +138,21 @@ Read the [Product Overview](docs/product/PRODUCT_OVERVIEW.md), [Core Business Ru
 
 This foundation does not mean that hosted Supabase or Vercel projects have been provisioned. Add credentials only to local secret files or provider environment-variable settings.
 
-### Local backend setup
+### Hosted backend setup (no Docker)
+
+Create a dedicated Supabase Development project, then run:
 
 ~~~powershell
 pnpm install
-pnpm dev:customer
-
-# Docker Desktop must be running for the local Supabase stack.
-pnpm db:start
-pnpm db:reset
-
-# Start the central API in a second terminal.
-pnpm dev:api
-
-# Generate DB types after local migrations have been applied.
+pnpm db:login
+pnpm db:link
+pnpm exec supabase migration list
+pnpm db:push
 pnpm db:types
-
-# Build/refresh a private local code dependency graph.
+pnpm dev:api
 pnpm graph:extract
 ~~~
+
+Confirm the linked project is Development before every `db:push`. See [VS Code workspace setup](docs/operations/VS_CODE_WORKSPACE.md) for details.
 
 See [VS Code workspace setup](docs/operations/VS_CODE_WORKSPACE.md), [Vercel deployment](docs/operations/VERCEL_DEPLOYMENT.md) and [platform stack](docs/architecture/PLATFORM_STACK.md).
