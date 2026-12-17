@@ -23,7 +23,7 @@ For each application:
 2. Set the matching Root Directory from the table above.
 3. Confirm the Next.js framework is detected.
 4. Keep detected pnpm install/build settings unless deployment logs demonstrate a specific workspace issue.
-5. Ensure the project build includes shared workspace files and root lockfile required by packages/.
+5. Enable or verify **Include source files outside of the Root Directory** in Build and Deployment settings. The apps import workspace packages from packages/, so Vercel must include the monorepo root sources and lockfile in the build context.
 6. Configure environment variables for the correct project and environment (Development, Preview, Production).
 7. Deploy to Preview first. Verify the app and its health/critical routes before promoting it to Production.
 

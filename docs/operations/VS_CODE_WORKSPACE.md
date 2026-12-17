@@ -35,10 +35,10 @@ The repository pins Node 22.16.0 in .node-version and .nvmrc.
 
 ### Docker Desktop and Supabase CLI
 
-Install Docker Desktop for Windows and keep it running when starting Supabase locally. Supabase CLI is invoked through npx from the repository root, so a separate global CLI install is not required.
+Install Docker Desktop for Windows and keep it running when starting Supabase locally. The Supabase CLI is pinned as a repository dev dependency (3.7.0), with its build script explicitly approved in pnpm configuration. Run pnpm install from the repository root; no global CLI installation is required.
 
 ~~~powershell
-npx supabase --version
+pnpm exec supabase --version
 pnpm db:start
 pnpm db:status
 pnpm db:reset
