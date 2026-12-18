@@ -238,7 +238,8 @@ begin
   from public.customer_addresses address
   where address.id = p_delivery_address_id
     and address.customer_id = v_customer_id
-    and address.is_active = true;
+    and address.is_active = true
+  for share;
 
   if not found then
     raise exception using errcode = 'P0001', message = 'delivery_address_unavailable';
@@ -252,7 +253,8 @@ begin
   from public.delivery_zones zone
   where zone.id = v_address.delivery_zone_id
     and zone.is_active = true
-    and v_address.distance_km <= zone.max_distance_km;
+    and v_address.distance_km <= zone.max_distance_km
+  for share;
 
   if not found then
     raise exception using errcode = 'P0001', message = 'delivery_area_unavailable';
@@ -277,6 +279,20 @@ begin
     and v_address.distance_km <= v_subscription.max_free_delivery_distance_km;
 
   v_delivery_fee := case when v_free_delivery then 0 else v_zone.delivery_fee end;
+
+  -- Lock catalog and partner rows so price, availability and commission cannot change mid-order.
+  perform 1
+  from public.products product
+  join public.partners partner on partner.id = product.partner_id
+  join (
+    select item.product_id
+    from pg_catalog.jsonb_to_recordset(p_items) as item(product_id uuid, quantity integer)
+    group by item.product_id
+  ) requested on requested.product_id = product.id
+  where product.is_available = true
+    and partner.status = 'active'
+  order by product.id
+  for share of product, partner;
 
   select count(*) into v_requested_count
   from (
