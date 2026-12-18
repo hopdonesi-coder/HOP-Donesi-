@@ -45,7 +45,6 @@ jobs:
         with:
           version: 12.0.0
       - name: Install dependencies
-        # Use non-frozen mode only until the lockfile job has committed pnpm-lock.yaml.
         run: pnpm install --frozen-lockfile
       - name: Check formatting
         run: pnpm format:check
@@ -72,6 +71,6 @@ jobs:
         with:
           version: 12.0.0
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --frozen-lockfile
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level=high
