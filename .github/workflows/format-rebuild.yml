@@ -35,6 +35,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Format repository
         run: pnpm format
+      - name: Show workflow formatting diff
+        run: git --no-pager diff -- .github/workflows
       - name: Commit formatting changes
         run: |
           git add -A -- . ':!.github/workflows/**'
