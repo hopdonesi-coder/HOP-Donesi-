@@ -5,6 +5,7 @@ HOP Donesi is a delivery-only marketplace for customers, restaurants, stores, an
 ## Project documentation
 
 - **[Technical Context](docs/architecture/TECHNICAL_CONTEXT.md)** — central engineering reference for architecture, technology stack, security, data boundaries, deployment, quality gates, and AI-agent workflow.
+- **[Dependency Policy](docs/engineering/dependency-policy.md)** — pinned toolchain, lockfile rules, and dependency update requirements.
 - **[Agent Operating Instructions](AGENTS.md)** — mandatory repository rules, approved product decisions, and working constraints.
 
 Read the Technical Context and Agent Operating Instructions before making architectural or cross-cutting changes.
@@ -62,8 +63,10 @@ For database work, install the Supabase CLI, authenticate, link a dedicated deve
 - pnpm typecheck
 - pnpm build
 - pnpm format:check
+- pnpm install --frozen-lockfile
+- Supabase migration lint and pgTAP database tests run in GitHub Actions.
 
-A pnpm lockfile must be generated and committed after the first dependency resolution. Until that baseline lockfile exists, CI uses a non-frozen install. Switch CI to frozen installs immediately after the lockfile is added.
+The root pnpm-lock.yaml is committed and authoritative. CI uses frozen installs for verification and security audits; dependency updates must change manifests and lockfile together. See the [Dependency Policy](docs/engineering/dependency-policy.md).
 
 ## Scope of this foundation
 
