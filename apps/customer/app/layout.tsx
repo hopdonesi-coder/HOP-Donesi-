@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import '@hop/ui/styles.css';
+import './customer.css';
 
 export const metadata: Metadata = {
-  title: 'HOP KUPAC',
-  description: 'Naručivanje i dostava putem HOP Donesi platforme.',
+  title: 'HOP KUPAC | HOP Donesi',
+  description: 'Pregled demo-ponude i korisničkog toka HOP Donesi platforme.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

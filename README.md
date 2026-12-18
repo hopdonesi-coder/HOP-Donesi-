@@ -6,6 +6,8 @@ HOP Donesi is a delivery-only marketplace for customers, restaurants, stores, an
 
 - **[Technical Context](docs/architecture/TECHNICAL_CONTEXT.md)** — central engineering reference for architecture, technology stack, security, data boundaries, deployment, quality gates, and AI-agent workflow.
 - **[Dependency Policy](docs/engineering/dependency-policy.md)** — pinned toolchain, lockfile rules, and dependency update requirements.
+- **[HOP KUPAC Prototype](docs/product/hop-customer-prototype.md)** — scope, interactions, and integration boundaries for the first customer UI prototype.
+- **[Vercel Preview Deployment](docs/deployment/vercel-and-supabase.md)** — five frontend project roots, Preview branch policy, and environment boundaries.
 - **[Agent Operating Instructions](AGENTS.md)** — mandatory repository rules, approved product decisions, and working constraints.
 
 Read the Technical Context and Agent Operating Instructions before making architectural or cross-cutting changes.
