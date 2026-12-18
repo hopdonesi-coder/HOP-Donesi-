@@ -1,12 +1,5 @@
-import { SurfacePlaceholder } from "@hop/ui";
+import { SurfaceShell } from '@hop/ui';
 
-export default function WebPage() {
-  return (
-    <SurfacePlaceholder
-      context="WEB"
-      title="Lokalna ponuda. Jedna platforma."
-      description="Javna web prezentacija HOP Donesi platforme. Ovdje će kupci i partneri moći upoznati uslugu i pronaći odgovarajući ulaz u HOP ekosistem."
-      nextStep="Osnovni Next.js projekat je postavljen · javni sadržaj još nije objavljen"
-    />
-  );
+export default function HomePage() {
+  return <SurfaceShell applicationName="HOP Donesi" eyebrow="Lokalna dostava" title="Travnik i okolna naselja, povezani jednom platformom." description="Javna prezentacija HOP Donesi usluge. Dostupnost partnera i područja dostave mora se potvrđivati iz operativnih podataka." />;
 }

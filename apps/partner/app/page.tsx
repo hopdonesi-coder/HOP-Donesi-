@@ -1,12 +1,5 @@
-import { SurfacePlaceholder } from "@hop/ui";
+import { SurfaceShell } from '@hop/ui';
 
-export default function PartnerPage() {
-  return (
-    <SurfacePlaceholder
-      context="PARTNER"
-      title="Vaš posao. Jednostavnije upravljanje."
-      description="Jedno mjesto za profil, radno vrijeme, katalog i obradu narudžbi restorana i prodavnica. Partnerski radni prostor je sljedeći modul koji ćemo izgraditi."
-      nextStep="Osnovni Next.js projekat je postavljen · API još nije povezan"
-    />
-  );
+export default function HomePage() {
+  return <SurfaceShell applicationName="HOP PARTNER" eyebrow="Jedna aplikacija za restorane i prodavnice" title="Upravljaj ponudom i narudžbama." description="Osnova partnerskog portala. Prijava, radno vrijeme, katalog i obrada narudžbi slijede kroz povezane module." />;
 }

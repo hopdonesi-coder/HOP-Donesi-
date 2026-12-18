@@ -5,7 +5,6 @@
   --hop-pink: #db1678;
   --hop-lavender: #c9a9f5;
   --hop-blush: #fce8f0;
-
   --hop-ink: #211a35;
   --hop-muted: #797386;
   --hop-line: #ece8f1;
@@ -15,17 +14,13 @@
   --hop-success: #23865b;
   --hop-warning: #b87918;
   --hop-danger: #c43e61;
-
   --hop-gradient: linear-gradient(135deg, #8526c8 0%, #db1678 100%);
   --hop-gradient-soft: linear-gradient(135deg, rgba(133, 38, 200, 0.12) 0%, rgba(219, 22, 120, 0.1) 100%);
-
   --hop-radius-sm: 10px;
   --hop-radius-md: 16px;
   --hop-radius-lg: 24px;
   --hop-radius-xl: 32px;
-
   --hop-shadow-card: 0 16px 44px rgba(23, 18, 59, 0.07);
   --hop-shadow-float: 0 22px 60px rgba(23, 18, 59, 0.16);
-
   --hop-font-sans: Inter, Manrope, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }

@@ -1,0 +1,1 @@
+-- Intentionally empty. Use synthetic accounts only in a non-production project.

@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import "./globals.css";
+import type { Metadata } from 'next';
+import '@hop/ui/styles.css';
 
-export const metadata: Metadata = {
-  title: "HOP ADMIN | HOP Donesi",
-  description: "Centralni operativni i administrativni radni prostor platforme HOP Donesi.",
-};
+export const metadata: Metadata = { title: 'HOP ADMIN', description: 'Administracija HOP Donesi platforme.' };
 
-export default function AdminLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="bs"><body>{children}</body></html>;
 }
