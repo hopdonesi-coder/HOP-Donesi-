@@ -43,22 +43,22 @@ Do not introduce microservices without demonstrated scaling, deployment, or team
 
 ### 3.2 Responsibility boundaries
 
-| Component | Primary responsibility |
-| --- | --- |
-| `apps/customer` | HOP KUPAC |
-| `apps/partner` | HOP PARTNER |
-| `apps/driver` | HOP DRIVER |
-| `apps/admin` | HOP ADMIN |
-| `apps/web` | HOP WEB |
-| `apps/api` | Central Fastify API and trusted business workflows |
-| `apps/worker` | Background jobs, retries, scheduled processing |
-| `packages/domain` | Domain entities, invariants, business rules |
-| `packages/contracts` | Runtime validation and typed API contracts |
-| `packages/database` | Supabase client factories, repositories, data access |
-| `packages/ui` | Shared UI components |
-| `packages/design-tokens` | HOP CLUB design tokens |
-| `supabase/migrations` | Versioned PostgreSQL schema and policy changes |
-| `docs` | Architecture, product, security, operations, and decisions |
+| Component                | Primary responsibility                                     |
+| ------------------------ | ---------------------------------------------------------- |
+| `apps/customer`          | HOP KUPAC                                                  |
+| `apps/partner`           | HOP PARTNER                                                |
+| `apps/driver`            | HOP DRIVER                                                 |
+| `apps/admin`             | HOP ADMIN                                                  |
+| `apps/web`               | HOP WEB                                                    |
+| `apps/api`               | Central Fastify API and trusted business workflows         |
+| `apps/worker`            | Background jobs, retries, scheduled processing             |
+| `packages/domain`        | Domain entities, invariants, business rules                |
+| `packages/contracts`     | Runtime validation and typed API contracts                 |
+| `packages/database`      | Supabase client factories, repositories, data access       |
+| `packages/ui`            | Shared UI components                                       |
+| `packages/design-tokens` | HOP CLUB design tokens                                     |
+| `supabase/migrations`    | Versioned PostgreSQL schema and policy changes             |
+| `docs`                   | Architecture, product, security, operations, and decisions |
 
 ### 3.3 Request and data flow
 
@@ -72,24 +72,24 @@ Use Next.js Server Components for server-side data access and rendering where ap
 
 ## 4. Technology baseline
 
-| Area | Approved technology / baseline |
-| --- | --- |
-| Language | TypeScript, strict mode |
-| Web framework | Next.js App Router |
-| UI runtime | React |
-| API | Fastify |
-| Workspace | pnpm monorepo |
-| Runtime | Node.js 22.16.0 |
-| Package manager | pnpm 12.0.0 |
-| Database | Supabase PostgreSQL |
-| Identity | Supabase Auth |
-| Realtime | Supabase Realtime where appropriate |
-| Object storage | Supabase Storage |
-| Hosting and deployment | Vercel |
-| Source control | GitHub |
-| Repository analysis | Graphify |
-| Operating system | Windows 10 supported |
-| Containers | Docker Desktop is not required |
+| Area                   | Approved technology / baseline      |
+| ---------------------- | ----------------------------------- |
+| Language               | TypeScript, strict mode             |
+| Web framework          | Next.js App Router                  |
+| UI runtime             | React                               |
+| API                    | Fastify                             |
+| Workspace              | pnpm monorepo                       |
+| Runtime                | Node.js 22.16.0                     |
+| Package manager        | pnpm 12.0.0                         |
+| Database               | Supabase PostgreSQL                 |
+| Identity               | Supabase Auth                       |
+| Realtime               | Supabase Realtime where appropriate |
+| Object storage         | Supabase Storage                    |
+| Hosting and deployment | Vercel                              |
+| Source control         | GitHub                              |
+| Repository analysis    | Graphify                            |
+| Operating system       | Windows 10 supported                |
+| Containers             | Docker Desktop is not required      |
 
 Use the versions pinned by repository manifests and lockfiles as the actual dependency truth. The versions above are the current repository baseline, not permission to upgrade dependencies without reviewing compatibility and CI.
 
@@ -220,11 +220,11 @@ Use Context7 to retrieve current upstream documentation when implementing or cha
 
 Baseline library references reviewed on 2026-12-18:
 
-| Technology | Context7 library ID | Primary topics reviewed |
-| --- | --- | --- |
-| Next.js | `/vercel/next.js` | App Router, Server Components, Route Handlers, data-access boundaries, production checklist |
-| Supabase | `/supabase/supabase` | SSR Auth, `@supabase/ssr`, server session verification, RLS |
-| Vercel | `/websites/vercel` | GitHub deployment workflow, preview/production environments, CLI build/deploy |
+| Technology | Context7 library ID  | Primary topics reviewed                                                                     |
+| ---------- | -------------------- | ------------------------------------------------------------------------------------------- |
+| Next.js    | `/vercel/next.js`    | App Router, Server Components, Route Handlers, data-access boundaries, production checklist |
+| Supabase   | `/supabase/supabase` | SSR Auth, `@supabase/ssr`, server session verification, RLS                                 |
+| Vercel     | `/websites/vercel`   | GitHub deployment workflow, preview/production environments, CLI build/deploy               |
 
 Upstream documentation is a living source. Re-query it for implementation-specific work; this table is a reference record, not a frozen specification. Confirm examples against the exact dependency versions pinned in the repository.
 

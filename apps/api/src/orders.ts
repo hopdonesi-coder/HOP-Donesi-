@@ -66,10 +66,7 @@ export async function registerOrderRoutes(app: FastifyInstance) {
         return reply.code(knownError.statusCode).send({ error: knownError.error });
       }
 
-      request.log.error(
-        { code: error.code, userId: auth.userId },
-        'Order creation RPC failed.',
-      );
+      request.log.error({ code: error.code, userId: auth.userId }, 'Order creation RPC failed.');
       return reply.code(500).send({ error: 'order_creation_failed' });
     }
 

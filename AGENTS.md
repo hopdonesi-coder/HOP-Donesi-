@@ -1,9 +1,11 @@
 # HOP Donesi — Agent Operating Instructions
 
 ## Mandatory technical context
+
 Before starting work, read [docs/architecture/TECHNICAL_CONTEXT.md](docs/architecture/TECHNICAL_CONTEXT.md). It is the central engineering reference for the approved hybrid architecture, technology responsibilities, security boundaries, data/API conventions, environments, deployment, quality gates, and Context7 usage.
 
 Use the Technical Context together with this file:
+
 - This file defines binding agent rules and approved product constraints.
 - The Technical Context explains the system architecture and implementation standards.
 - More specific approved specifications and decision-log entries take precedence for their respective product decisions.
@@ -11,11 +13,13 @@ Use the Technical Context together with this file:
 If repository code, manifests, migrations, tests, or deployment configuration differ from documentation, inspect the implementation and report the discrepancy; do not silently assume either is current.
 
 ## Product scope
+
 HOP Donesi is a delivery-only marketplace connecting customers, restaurants, stores, and drivers. Initial operations target Travnik and nearby settlements in Biljanska Dolina. The platform has five interfaces: HOP KUPAC, HOP PARTNER, HOP DRIVER, HOP ADMIN, and HOP WEB.
 
 The initial operation has one driver who is also the owner/operator. Do not assume fleet capacity, instant fulfilment, or guaranteed 24/7 delivery. Partner opening hours must be visible to customers.
 
 ## Approved architecture
+
 - pnpm monorepo with five Next.js apps, one central Fastify API, and a background worker.
 - Hybrid backend: the central API owns business rules; Supabase provides PostgreSQL, Auth, Realtime, and Storage.
 - Modular monolith first. Do not split into microservices without measured operational need.
@@ -26,6 +30,7 @@ The initial operation has one driver who is also the owner/operator. Do not assu
 - All interfaces share packages/ui and packages/design-tokens.
 
 ## Approved business rules
+
 - Delivery only; no customer pickup flow.
 - Registration is required before ordering. Customer delivery address is collected during registration.
 - A customer basket may contain products from multiple partners. Create one parent order and separate partner sub-orders.
@@ -40,6 +45,7 @@ The initial operation has one driver who is also the owner/operator. Do not assu
 - Driver interface is mobile-first and must support efficient route planning.
 
 ## Engineering rules
+
 1. Windows 10 is supported. Docker Desktop is not a prerequisite. Cloud Supabase is the default development path; local Supabase emulation is optional.
 2. Never commit secrets. Keep variable names only in .env.example.
 3. Use strict TypeScript. Avoid any and document unavoidable boundary casts.
@@ -53,6 +59,7 @@ The initial operation has one driver who is also the owner/operator. Do not assu
 11. Do not call a feature complete unless implementation, tests, and operational configuration exist.
 
 ## Repository workflow
+
 - Work on feature branches. Never force-push or rewrite main.
 - Open a Pull Request for review. Merge to main only after explicit user approval.
 - Inspect existing implementation and tests before editing; preserve sound working behaviour where feasible.
@@ -60,6 +67,7 @@ The initial operation has one driver who is also the owner/operator. Do not assu
 - Update documentation and decision records when business rules or architecture change.
 
 ## Local development
+
 - Node.js 22.16.0 and pnpm 12.0.0 are the repository baseline.
 - Do not run Supabase local services as the default workflow. Link to a hosted development project and apply reviewed migrations.
 - Never use production Supabase credentials for local development.

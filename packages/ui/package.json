@@ -3,8 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "sideEffects": ["./styles.css"],
-  "exports": { ".": "./src/index.ts", "./styles.css": "./styles.css" },
-  "dependencies": { "@hop/design-tokens": "workspace:*" },
-  "peerDependencies": { "react": "^19.3.0" }
+  "sideEffects": [
+    "./styles.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./styles.css"
+  },
+  "dependencies": {
+    "@hop/design-tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0"
+  }
 }

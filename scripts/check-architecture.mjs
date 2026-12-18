@@ -4,22 +4,8 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const errors = [];
-const expectedApps = [
-  'customer',
-  'partner',
-  'driver',
-  'admin',
-  'web',
-  'api',
-  'worker',
-];
-const expectedPackages = [
-  'domain',
-  'contracts',
-  'database',
-  'ui',
-  'design-tokens',
-];
+const expectedApps = ['customer', 'partner', 'driver', 'admin', 'web', 'api', 'worker'];
+const expectedPackages = ['domain', 'contracts', 'database', 'ui', 'design-tokens'];
 
 function readJson(path) {
   try {
@@ -70,14 +56,20 @@ for (const { kind, name, manifestPath, manifest } of manifests.values()) {
 
       const target = manifests.get(dependency);
       if (!target) {
-        errors.push(`${manifestPath}: ${dependency} uses workspace protocol but is not a declared HOP workspace.`);
+        errors.push(
+          `${manifestPath}: ${dependency} uses workspace protocol but is not a declared HOP workspace.`,
+        );
         continue;
       }
       if (kind === 'packages' && target.kind === 'apps') {
-        errors.push(`${manifestPath}: shared packages must not depend on application ${dependency}.`);
+        errors.push(
+          `${manifestPath}: shared packages must not depend on application ${dependency}.`,
+        );
       }
       if (kind === 'apps' && target.kind === 'apps') {
-        errors.push(`${manifestPath}: applications must not depend directly on other applications (${dependency}).`);
+        errors.push(
+          `${manifestPath}: applications must not depend directly on other applications (${dependency}).`,
+        );
       }
     }
   }
@@ -89,5 +81,7 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log('HOP architecture checks passed.');
-  console.log(`Validated ${expectedApps.length} applications and ${expectedPackages.length} shared packages.`);
+  console.log(
+    `Validated ${expectedApps.length} applications and ${expectedPackages.length} shared packages.`,
+  );
 }

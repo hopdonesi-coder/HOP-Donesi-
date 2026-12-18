@@ -10,6 +10,7 @@ HOP Donesi is a delivery-only marketplace for customers, restaurants, stores, an
 Read the Technical Context and Agent Operating Instructions before making architectural or cross-cutting changes.
 
 ## Architecture
+
 - Five Next.js apps: customer, partner, driver, admin, and public web.
 - One central Fastify API for trusted business operations.
 - One worker for asynchronous and scheduled jobs.
@@ -19,6 +20,7 @@ Read the Technical Context and Agent Operating Instructions before making archit
 This is a hybrid backend. Supabase provides managed infrastructure; the central API owns marketplace workflows, pricing, subscriptions, order state transitions, commissions, payments, and settlements. See [Technical Context](docs/architecture/TECHNICAL_CONTEXT.md) for the full responsibility boundaries and security model.
 
 ## Requirements
+
 - Node.js 22.16.0
 - pnpm 12.0.0
 - Hosted Supabase project for connected application development
@@ -26,6 +28,7 @@ This is a hybrid backend. Supabase provides managed infrastructure; the central 
 Docker Desktop is not part of the default development workflow. Local Supabase emulation is optional.
 
 ## Getting started
+
 1. Install Node.js 22.16.0 and enable pnpm 12.0.0.
 2. Copy .env.example to the appropriate ignored local environment files.
 3. Populate only the variables required by the app being run.
@@ -36,24 +39,26 @@ Docker Desktop is not part of the default development workflow. Local Supabase e
 For database work, install the Supabase CLI, authenticate, link a dedicated development project, review migrations, and then run pnpm supabase:push. Do not use production as a test environment.
 
 ## Workspace
-| Path | Responsibility |
-| --- | --- |
-| apps/customer | HOP KUPAC |
-| apps/partner | HOP PARTNER |
-| apps/driver | HOP DRIVER |
-| apps/admin | HOP ADMIN |
-| apps/web | HOP WEB |
-| apps/api | Central business API |
-| apps/worker | Background jobs |
-| packages/domain | Domain entities and business vocabulary |
-| packages/contracts | Runtime request and response validation |
-| packages/database | Supabase client factories and data access |
-| packages/ui | Shared interface primitives |
-| packages/design-tokens | HOP CLUB design tokens |
-| supabase/migrations | Versioned database schema |
-| docs | Product, architecture, security, and operations |
+
+| Path                   | Responsibility                                  |
+| ---------------------- | ----------------------------------------------- |
+| apps/customer          | HOP KUPAC                                       |
+| apps/partner           | HOP PARTNER                                     |
+| apps/driver            | HOP DRIVER                                      |
+| apps/admin             | HOP ADMIN                                       |
+| apps/web               | HOP WEB                                         |
+| apps/api               | Central business API                            |
+| apps/worker            | Background jobs                                 |
+| packages/domain        | Domain entities and business vocabulary         |
+| packages/contracts     | Runtime request and response validation         |
+| packages/database      | Supabase client factories and data access       |
+| packages/ui            | Shared interface primitives                     |
+| packages/design-tokens | HOP CLUB design tokens                          |
+| supabase/migrations    | Versioned database schema                       |
+| docs                   | Product, architecture, security, and operations |
 
 ## Quality checks
+
 - pnpm typecheck
 - pnpm build
 - pnpm format:check
@@ -61,4 +66,5 @@ For database work, install the Supabase CLI, authenticate, link a dedicated deve
 A pnpm lockfile must be generated and committed after the first dependency resolution. Until that baseline lockfile exists, CI uses a non-frozen install. Switch CI to frozen installs immediately after the lockfile is added.
 
 ## Scope of this foundation
+
 This commit establishes the monorepo, API and worker scaffolds, shared UI, and initial database schema. It does not claim that ordering, AirCash, route optimization, subscriptions, financial settlement, or production authentication flows are complete.

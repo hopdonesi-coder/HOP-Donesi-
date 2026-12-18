@@ -8,7 +8,13 @@ type SurfaceShellProps = {
   children?: ReactNode;
 };
 
-export function SurfaceShell({ applicationName, eyebrow, title, description, children }: SurfaceShellProps) {
+export function SurfaceShell({
+  applicationName,
+  eyebrow,
+  title,
+  description,
+  children,
+}: SurfaceShellProps) {
   return (
     <main className="hop-page">
       <header className="hop-topbar">
@@ -27,7 +33,10 @@ export function SurfaceShell({ applicationName, eyebrow, title, description, chi
         </div>
         <aside className="hop-status-card">
           <span className="hop-status-dot" />
-          <div><strong>Platforma u izgradnji</strong><p>Ovo je početna razvojna verzija interfejsa.</p></div>
+          <div>
+            <strong>Platforma u izgradnji</strong>
+            <p>Ovo je početna razvojna verzija interfejsa.</p>
+          </div>
         </aside>
       </section>
       <footer className="hop-footer">HOP Donesi · Jedna platforma. Lokalna dostava.</footer>
