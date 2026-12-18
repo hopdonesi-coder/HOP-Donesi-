@@ -29,7 +29,7 @@ export async function registerOrderRoutes(
     };
   });
 
-  app.post('/v1/orders', { preHandler: requireAuth }, async (request, reply) => {
+  app.post('/v1/orders', { preHandler: authPreHandler }, async (request, reply) => {
     const auth = request.authContext;
 
     if (!auth) {
