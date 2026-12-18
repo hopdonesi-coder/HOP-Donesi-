@@ -37,12 +37,12 @@ jobs:
         run: pnpm format
       - name: Commit formatting changes
         run: |
-          if git diff --quiet; then
-            echo "No formatting changes are required."
+          git add -A -- . ':!.github/workflows/**'
+          if git diff --cached --quiet; then
+            echo "No non-workflow formatting changes are required."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
           git commit -m "style: apply repository formatting"
           git push origin HEAD:rebuild/platform-v1
