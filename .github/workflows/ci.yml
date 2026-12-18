@@ -4,21 +4,63 @@ on:
   push:
     branches: [main, "rebuild/**"]
   pull_request:
-    branches: [main]
+    branches: [main, "rebuild/**"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: hop-ci-${{ github.ref }}
+  group: hop-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Typecheck, test and build workspace
+  architecture:
+    name: Architecture boundaries
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Check workspace architecture
+        run: node scripts/check-architecture.mjs
+
+  verify:
+    name: Format, typecheck, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.0.0
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Install dependencies
+        # A pnpm lockfile is not committed yet. Remove this flag once pnpm-lock.yaml is added.
+        run: pnpm install --no-frozen-lockfile
+      - name: Check formatting
+        run: pnpm format:check
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Run tests
+        run: pnpm test
+      - name: Build all workspaces
+        run: pnpm build
+
+  dependency-audit:
+    name: Production dependency security audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,9 +74,5 @@ jobs:
           node-version-file: .node-version
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
-      - name: Test
-        run: pnpm test
-      - name: Typecheck
-        run: pnpm typecheck
-      - name: Build
-        run: pnpm build
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=high
