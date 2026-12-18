@@ -245,14 +245,14 @@ select results_eq(
 );
 
 select is_empty(
-  $select id from public.financial_ledger_entries
-    where order_id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$,
+  $$select id from public.financial_ledger_entries
+    where order_id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$$,
   'customer cannot read financial ledger entries'
 );
 
 select is_empty(
-  $select id from public.audit_events
-    where resource_id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$,
+  $$select id from public.audit_events
+    where resource_id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$$,
   'customer cannot read internal audit events'
 );
 
@@ -294,8 +294,8 @@ select is_empty(
 set local request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
 
 select results_eq(
-  $select status::text from public.orders
-    where id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$,
+  $$select status::text from public.orders
+    where id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$$,
   array['new']::text[],
   'the protected order remains unchanged after another customer update attempt'
 );
