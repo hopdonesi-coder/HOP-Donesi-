@@ -36,17 +36,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 12.0.0
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
-          cache: pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.0.0
       - name: Install dependencies
-        # A pnpm lockfile is not committed yet. Remove this flag once pnpm-lock.yaml is added.
+        # Temporary until the lockfile-generation workflow commits pnpm-lock.yaml.
         run: pnpm install --no-frozen-lockfile
       - name: Check formatting
         run: pnpm format:check
@@ -64,14 +63,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 12.0.0
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.0.0
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
       - name: Audit production dependencies
