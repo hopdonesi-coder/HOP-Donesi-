@@ -9,6 +9,9 @@ alter table public.partners
   add column commission_rate numeric(7,4) not null default 0
   check (commission_rate >= 0 and commission_rate <= 1);
 
+alter table public.orders
+  add column idempotency_payload jsonb not null default '{}'::jsonb;
+
 create table public.delivery_zones (
   id uuid primary key default gen_random_uuid(),
   name text not null,
@@ -148,6 +151,8 @@ as $$
 declare
   v_customer_id uuid := auth.uid();
   v_existing_order_id uuid;
+  v_existing_request_payload jsonb;
+  v_request_payload jsonb;
   v_order_id uuid;
   v_partner_order_id uuid;
   v_address public.customer_addresses%rowtype;
@@ -162,6 +167,13 @@ declare
 begin
   if v_customer_id is null then
     raise exception using errcode = 'P0001', message = 'authentication_required';
+  end if;
+
+  if not exists (
+    select 1 from public.profiles profile
+    where profile.id = v_customer_id and profile.role = 'customer'
+  ) then
+    raise exception using errcode = 'P0001', message = 'customer_account_required';
   end if;
 
   if p_idempotency_key is null or length(p_idempotency_key) < 16 or length(p_idempotency_key) > 128 then
@@ -185,16 +197,40 @@ begin
     raise exception using errcode = 'P0001', message = 'invalid_order_items';
   end if;
 
+  select pg_catalog.jsonb_build_object(
+    'delivery_address_id', p_delivery_address_id,
+    'payment_method', p_payment_method,
+    'items', coalesce(
+      pg_catalog.jsonb_agg(
+        pg_catalog.jsonb_build_object(
+          'product_id', normalized.product_id,
+          'quantity', normalized.quantity
+        ) order by normalized.product_id
+      ),
+      '[]'::jsonb
+    )
+  )
+  into v_request_payload
+  from (
+    select item.product_id, sum(item.quantity)::integer as quantity
+    from pg_catalog.jsonb_to_recordset(p_items) as item(product_id uuid, quantity integer)
+    group by item.product_id
+  ) normalized;
+
   perform pg_catalog.pg_advisory_xact_lock(
     pg_catalog.hashtextextended(v_customer_id::text || ':' || p_idempotency_key, 0)
   );
 
-  select o.id into v_existing_order_id
+  select o.id, o.idempotency_payload
+    into v_existing_order_id, v_existing_request_payload
   from public.orders o
   where o.customer_id = v_customer_id
     and o.idempotency_key = p_idempotency_key;
 
   if v_existing_order_id is not null then
+    if v_existing_request_payload is distinct from v_request_payload then
+      raise exception using errcode = 'P0001', message = 'idempotency_key_reused';
+    end if;
     return v_existing_order_id;
   end if;
 
@@ -297,7 +333,8 @@ begin
     subtotal,
     delivery_fee,
     total,
-    idempotency_key
+    idempotency_key,
+    idempotency_payload
   )
   values (
     v_customer_id,
@@ -316,7 +353,8 @@ begin
     v_subtotal,
     v_delivery_fee,
     v_subtotal + v_delivery_fee,
-    p_idempotency_key
+    p_idempotency_key,
+    v_request_payload
   )
   returning id into v_order_id;
 

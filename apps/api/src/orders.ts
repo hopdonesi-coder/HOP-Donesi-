@@ -4,6 +4,8 @@ import { requireAuth } from './auth.js';
 
 const orderErrorResponses: Record<string, { statusCode: number; error: string }> = {
   subscription_required: { statusCode: 403, error: 'active_subscription_required' },
+  customer_account_required: { statusCode: 403, error: 'customer_account_required' },
+  idempotency_key_reused: { statusCode: 409, error: 'idempotency_key_reused' },
   delivery_address_unavailable: { statusCode: 422, error: 'delivery_address_unavailable' },
   delivery_area_unavailable: { statusCode: 422, error: 'delivery_area_unavailable' },
   product_unavailable: { statusCode: 422, error: 'one_or_more_products_unavailable' },
