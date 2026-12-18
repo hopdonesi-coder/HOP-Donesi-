@@ -2,6 +2,13 @@
 
 HOP Donesi is a delivery-only marketplace for customers, restaurants, stores, and drivers. This repository contains the five HOP interfaces and the shared backend platform.
 
+## Project documentation
+
+- **[Technical Context](docs/architecture/TECHNICAL_CONTEXT.md)** — central engineering reference for architecture, technology stack, security, data boundaries, deployment, quality gates, and AI-agent workflow.
+- **[Agent Operating Instructions](AGENTS.md)** — mandatory repository rules, approved product decisions, and working constraints.
+
+Read the Technical Context and Agent Operating Instructions before making architectural or cross-cutting changes.
+
 ## Architecture
 - Five Next.js apps: customer, partner, driver, admin, and public web.
 - One central Fastify API for trusted business operations.
@@ -9,7 +16,7 @@ HOP Donesi is a delivery-only marketplace for customers, restaurants, stores, an
 - Supabase PostgreSQL, Auth, Realtime, and Storage as managed infrastructure.
 - Shared TypeScript packages for domain rules, contracts, data access, UI, and design tokens.
 
-This is a hybrid backend. Supabase provides managed infrastructure; the central API owns marketplace workflows, pricing, subscriptions, order state transitions, commissions, payments, and settlements.
+This is a hybrid backend. Supabase provides managed infrastructure; the central API owns marketplace workflows, pricing, subscriptions, order state transitions, commissions, payments, and settlements. See [Technical Context](docs/architecture/TECHNICAL_CONTEXT.md) for the full responsibility boundaries and security model.
 
 ## Requirements
 - Node.js 22.16.0
