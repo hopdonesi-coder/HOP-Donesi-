@@ -35,9 +35,11 @@ Docker Desktop is not part of the default development workflow. Local Supabase e
 1. Install Node.js 22.16.0 and enable pnpm 12.0.0.
 2. Copy .env.example to the appropriate ignored local environment files.
 3. Populate only the variables required by the app being run.
-4. Install dependencies with pnpm install.
+4. Install dependencies with pnpm install --frozen-lockfile.
 5. Start HOP KUPAC using pnpm dev:customer. Other interfaces use pnpm dev:partner, pnpm dev:driver, pnpm dev:admin, and pnpm dev:web.
 6. Start the API with pnpm dev:api.
+
+The current HOP KUPAC screen is an interactive UI demo with illustrative partner data and a disabled checkout. See [HOP KUPAC Prototype](docs/product/hop-customer-prototype.md) for its scope and boundaries.
 
 For database work, install the Supabase CLI, authenticate, link a dedicated development project, review migrations, and then run pnpm supabase:push. Do not use production as a test environment.
 
