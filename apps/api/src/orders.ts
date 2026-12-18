@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, preHandlerHookHandler } from 'fastify';
 import { createOrderSchema } from '@hop/contracts';
 import { requireAuth } from './auth.js';
 
@@ -12,8 +12,11 @@ const orderErrorResponses: Record<string, { statusCode: number; error: string }>
   invalid_order_items: { statusCode: 400, error: 'invalid_order_items' },
 };
 
-export async function registerOrderRoutes(app: FastifyInstance) {
-  app.get('/v1/me', { preHandler: requireAuth }, async (request, reply) => {
+export async function registerOrderRoutes(
+  app: FastifyInstance,
+  authPreHandler: preHandlerHookHandler = requireAuth,
+) {
+  app.get('/v1/me', { preHandler: authPreHandler }, async (request, reply) => {
     const auth = request.authContext;
 
     if (!auth) {
