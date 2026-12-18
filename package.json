@@ -1,10 +1,10 @@
 {
   "name": "hop-donesi",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@12.0.0",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.16.0"
   },
   "scripts": {
     "dev": "pnpm dev:customer",
@@ -13,14 +13,23 @@
     "dev:driver": "pnpm --filter @hop/driver dev",
     "dev:admin": "pnpm --filter @hop/admin dev",
     "dev:web": "pnpm --filter @hop/web dev",
+    "dev:api": "pnpm --filter @hop/api dev",
+    "dev:worker": "pnpm --filter @hop/worker dev",
     "dev:all": "pnpm --parallel --filter \"./apps/*\" dev",
-    "build": "pnpm --recursive --if-present build",
-    "typecheck": "pnpm --recursive --if-present typecheck"
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "supabase:link": "supabase link",
+    "supabase:push": "supabase db push"
   },
   "devDependencies": {
     "@types/node": "^22.16.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "prettier": "^3.7.4",
+    "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   }
 }

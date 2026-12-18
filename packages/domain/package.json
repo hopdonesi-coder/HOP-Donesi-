@@ -1,0 +1,12 @@
+{
+  "name": "@hop/domain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "tsx --test src/index.test.ts"
+  }
+}

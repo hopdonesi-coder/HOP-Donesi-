@@ -1,5 +1,5 @@
-import { CustomerHome } from "../components/customer-home";
+import { CustomerExperience } from './customer-experience';
 
 export default function HomePage() {
-  return <CustomerHome />;
+  return <CustomerExperience />;
 }

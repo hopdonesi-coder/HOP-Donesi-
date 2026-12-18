@@ -1,124 +1,77 @@
 # HOP Donesi
 
-**HOP Donesi** is a delivery-only digital platform connecting customers, restaurants, shops and drivers. **HOP CLUB** is the product brand and shared design system.
+HOP Donesi is a delivery-only marketplace for customers, restaurants, stores, and drivers. This repository contains the five HOP interfaces and the shared backend platform.
 
-This repository is the single source of truth for product code, technical architecture, engineering standards and implementation documentation.
+## Project documentation
 
-## Product applications
+- **[Technical Context](docs/architecture/TECHNICAL_CONTEXT.md)** — central engineering reference for architecture, technology stack, security, data boundaries, deployment, quality gates, and AI-agent workflow.
+- **[Dependency Policy](docs/engineering/dependency-policy.md)** — pinned toolchain, lockfile rules, and dependency update requirements.
+- **[HOP KUPAC Prototype](docs/product/hop-customer-prototype.md)** — scope, interactions, and integration boundaries for the first customer UI prototype.
+- **[Vercel Preview Deployment](docs/deployment/vercel-and-supabase.md)** — five frontend project roots, Preview branch policy, and environment boundaries.
+- **[Agent Operating Instructions](AGENTS.md)** — mandatory repository rules, approved product decisions, and working constraints.
 
-| Application | Local URL | Purpose |
-|---|---:|---|
-| HOP KUPAC | http://localhost:3000 | Customer discovery, basket, checkout and order tracking |
-| HOP PARTNER | http://localhost:3001 | One shared restaurant and retail partner workspace |
-| HOP DRIVER | http://localhost:3002 | Mobile-first driver operations and delivery workflow |
-| HOP ADMIN | http://localhost:3003 | Central operations, administration and finance |
-| HOP WEB | http://localhost:3004 | Public website and product information |
+Read the Technical Context and Agent Operating Instructions before making architectural or cross-cutting changes.
 
-All five interfaces use one shared backend and common business rules. They are separate user experiences, not separate platforms.
+## Architecture
 
-## Technology foundation
+- Five Next.js apps: customer, partner, driver, admin, and public web.
+- One central Fastify API for trusted business operations.
+- One worker for asynchronous and scheduled jobs.
+- Supabase PostgreSQL, Auth, Realtime, and Storage as managed infrastructure.
+- Shared TypeScript packages for domain rules, contracts, data access, UI, and design tokens.
 
-- Next.js 16.5.3 with App Router.
-- React 19.3.1 and TypeScript.
-- pnpm workspaces for the monorepo.
-- Shared HOP CLUB design tokens and UI package.
-- CSS-based responsive UI; design tokens are the source of truth for brand colors.
-- Node.js 22.16.0 is pinned for local development.
+This is a hybrid backend. Supabase provides managed infrastructure; the central API owns marketplace workflows, pricing, subscriptions, order state transitions, commissions, payments, and settlements. See [Technical Context](docs/architecture/TECHNICAL_CONTEXT.md) for the full responsibility boundaries and security model.
 
-Next.js 16 is the Active LTS major at the time of this scaffold. Review ADR-0004 before upgrading framework major versions.
+## Requirements
 
-## Start on Windows 10
+- Node.js 22.16.0
+- pnpm 12.0.0
+- Hosted Supabase project for connected application development
 
-Install Node.js 22.16.0 or a compatible newer Node 22 release.
+Docker Desktop is not part of the default development workflow. Local Supabase emulation is optional.
 
-Install pnpm 12:
+## Getting started
 
-~~~powershell
-npm install --global pnpm@12
-~~~
+1. Install Node.js 22.16.0 and enable pnpm 12.0.0.
+2. Copy .env.example to the appropriate ignored local environment files.
+3. Populate only the variables required by the app being run.
+4. Install dependencies with pnpm install --frozen-lockfile.
+5. Start HOP KUPAC using pnpm dev:customer. Other interfaces use pnpm dev:partner, pnpm dev:driver, pnpm dev:admin, and pnpm dev:web.
+6. Start the API with pnpm dev:api.
 
-From the repository root:
+The current HOP KUPAC screen is an interactive UI demo with illustrative partner data and a disabled checkout. See [HOP KUPAC Prototype](docs/product/hop-customer-prototype.md) for its scope and boundaries.
 
-~~~powershell
-pnpm install
-pnpm dev
-~~~
+For database work, install the Supabase CLI, authenticate, link a dedicated development project, review migrations, and then run pnpm supabase:push. Do not use production as a test environment.
 
-Open http://localhost:3000 to use the HOP KUPAC prototype.
+## Workspace
 
-Run a specific app:
+| Path                   | Responsibility                                  |
+| ---------------------- | ----------------------------------------------- |
+| apps/customer          | HOP KUPAC                                       |
+| apps/partner           | HOP PARTNER                                     |
+| apps/driver            | HOP DRIVER                                      |
+| apps/admin             | HOP ADMIN                                       |
+| apps/web               | HOP WEB                                         |
+| apps/api               | Central business API                            |
+| apps/worker            | Background jobs                                 |
+| packages/domain        | Domain entities and business vocabulary         |
+| packages/contracts     | Runtime request and response validation         |
+| packages/database      | Supabase client factories and data access       |
+| packages/ui            | Shared interface primitives                     |
+| packages/design-tokens | HOP CLUB design tokens                          |
+| supabase/migrations    | Versioned database schema                       |
+| docs                   | Product, architecture, security, and operations |
 
-~~~powershell
-pnpm dev:customer
-pnpm dev:partner
-pnpm dev:driver
-pnpm dev:admin
-pnpm dev:web
-~~~
+## Quality checks
 
-Run all five web apps in parallel:
+- pnpm typecheck
+- pnpm build
+- pnpm format:check
+- pnpm install --frozen-lockfile
+- Supabase migration lint and pgTAP database tests run in GitHub Actions.
 
-~~~powershell
-pnpm dev:all
-~~~
+The root pnpm-lock.yaml is committed and authoritative. CI uses frozen installs for verification and security audits; dependency updates must change manifests and lockfile together. See the [Dependency Policy](docs/engineering/dependency-policy.md).
 
-Validate workspace packages:
+## Scope of this foundation
 
-~~~powershell
-pnpm typecheck
-pnpm build
-~~~
-
-The first install creates pnpm-lock.yaml; commit that generated lockfile before enabling frozen-lockfile CI.
-
-## Current prototype status
-
-**HOP KUPAC:** interactive frontend prototype with search, category filtering, partner examples, demo product cards, an in-memory basket and an address-entry dialog. Demo products, partner names and prices are illustrative only. Checkout does not create a real order.
-
-**HOP PARTNER / HOP DRIVER / HOP ADMIN / HOP WEB:** Next.js App Router foundations are initialized with role-specific placeholder screens and shared HOP CLUB styling.
-
-**Backend:** API, database, identity, payments, delivery dispatch and financial ledger are not yet implemented or connected. No real customer information or payment is processed by these screens.
-
-## Current product baseline
-
-- Initial operating area: Travnik and surrounding settlements in Biljanska Dolina. Exact coverage polygons and distance rules must be configurable.
-- Delivery only; personal pickup is out of scope.
-- Registration and a delivery address are required before ordering.
-- One HOP PARTNER app serves restaurants and shops.
-- One customer basket may contain products from multiple partners. Checkout creates one parent order and partner-specific suborders.
-- Initial operations start with one driver; routing must not assume a large fleet.
-- Selected order payment methods: cash on delivery and AirCash.
-- Customer plans: START, PLUS and PREMIUM. Exact prices, allowances, distance bands and entitlements must be configuration-backed and approved.
-- The three-day trial is browse-only; ordering and delivery are unavailable during the trial.
-- Partner settlements require an auditable ledger of gross product value, commission, payable balances, collections, transfers, refunds and corrections.
-- Customer cancellation is allowed only before driver acceptance, subject to final legal terms and operational policy.
-
-Read the [Product Overview](docs/product/PRODUCT_OVERVIEW.md), [Core Business Rules](docs/product/CORE_BUSINESS_RULES.md), [Order Lifecycle](docs/product/ORDER_LIFECYCLE.md) and [Architecture Overview](docs/architecture/ARCHITECTURE_OVERVIEW.md).
-
-## Repository map
-
-- apps/: five Next.js interfaces, plus the future API and worker.
-- packages/: reusable UI, design tokens, contracts, API client, domain, database and integrations.
-- brand/: HOP CLUB guidelines and assets.
-- infra/: local development, cloud deployment and operations.
-- docs/: product, architecture, decisions and operating procedures.
-- tests/: cross-application integration and end-to-end test plans.
-- .github/: contribution templates and repository governance.
-
-## Working principles
-
-1. Keep business rules in the backend domain layer, not duplicated across screens.
-2. Enforce customer, partner, driver and administrator permissions server-side.
-3. Use typed API contracts; never couple frontends to database internals.
-4. Use exact money representations, never binary floating-point arithmetic.
-5. Keep financial history auditable; corrections create new ledger entries.
-6. Keep secrets out of Git; commit only safe examples.
-7. Test order transitions, payment reconciliation, subscription entitlements and settlements.
-8. Update documentation and ADRs when decisions change.
-
-## Decisions
-
-- [ADR-0001: Monorepo](docs/decisions/ADR-0001-MONOREPO.md)
-- [ADR-0002: Modular Monolith](docs/decisions/ADR-0002-MODULAR-MONOLITH.md)
-- [ADR-0003: Backend / Full Technology Baseline](docs/decisions/ADR-0003-TECH-STACK-PENDING.md)
-- [ADR-0004: Next.js Frontend Platform](docs/decisions/ADR-0004-NEXTJS-FRONTEND.md)
+This commit establishes the monorepo, API and worker scaffolds, shared UI, and initial database schema. It does not claim that ordering, AirCash, route optimization, subscriptions, financial settlement, or production authentication flows are complete.

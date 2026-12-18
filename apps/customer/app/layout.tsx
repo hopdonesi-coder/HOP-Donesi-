@@ -1,20 +1,13 @@
-import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
-import "./globals.css";
+import type { Metadata } from 'next';
+import '@hop/ui/styles.css';
+import './customer.css';
 
 export const metadata: Metadata = {
-  title: "HOP KUPAC | HOP Donesi",
-  description: "Istražite ponudu partnera i naručite dostavu na jednoj platformi.",
-  applicationName: "HOP KUPAC",
+  title: 'HOP KUPAC | HOP Donesi',
+  description: 'Pregled demo-ponude i korisničkog toka HOP Donesi platforme.',
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#17123B",
-};
-
-export default function CustomerLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="bs">
       <body>{children}</body>

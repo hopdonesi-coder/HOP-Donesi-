@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import "./globals.css";
+import type { Metadata } from 'next';
+import '@hop/ui/styles.css';
 
 export const metadata: Metadata = {
-  title: "HOP PARTNER | HOP Donesi",
-  description: "Partnerski portal za restorane i prodavnice.",
+  title: 'HOP PARTNER',
+  description: 'Upravljanje partnerom i pripremom narudžbi.',
 };
 
-export default function PartnerLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="bs"><body>{children}</body></html>;
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="bs">
+      <body>{children}</body>
+    </html>
+  );
 }

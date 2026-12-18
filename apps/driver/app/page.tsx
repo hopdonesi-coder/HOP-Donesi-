@@ -1,12 +1,12 @@
-import { SurfacePlaceholder } from "@hop/ui";
+import { SurfaceShell } from '@hop/ui';
 
-export default function DriverPage() {
+export default function HomePage() {
   return (
-    <SurfacePlaceholder
-      context="DRIVER"
+    <SurfaceShell
+      applicationName="HOP DRIVER"
+      eyebrow="Mobilno orijentisana dostava"
       title="Dostava pod kontrolom."
-      description="Mobilno prilagođen radni prostor za dostupnost, prihvatanje narudžbi, preuzimanje, navigaciju i potvrdu dostave. Početni operativni model podržava jednog vozača, uz mogućnost širenja."
-      nextStep="Osnovni Next.js projekat je postavljen · API i navigacija još nisu povezani"
+      description="Osnova za dodijeljene dostave, promjenu statusa i optimizaciju rute. Operativne akcije još nisu aktivne."
     />
   );
 }

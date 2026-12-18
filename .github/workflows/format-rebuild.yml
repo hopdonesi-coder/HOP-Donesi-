@@ -1,0 +1,50 @@
+name: Format rebuild branch
+
+on:
+  push:
+    branches:
+      - rebuild/platform-v1
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hop-format-rebuild
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: Apply Prettier formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout rebuild branch
+        uses: actions/checkout@v4
+        with:
+          ref: rebuild/platform-v1
+          fetch-depth: 0
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.0.0
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Format repository
+        run: pnpm format
+      - name: Show workflow formatting diff
+        run: git --no-pager diff -- .github/workflows
+      - name: Commit formatting changes
+        run: |
+          git add -A -- . ':!.github/workflows/**'
+          if git diff --cached --quiet; then
+            echo "No non-workflow formatting changes are required."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "style: apply repository formatting"
+          git push origin HEAD:rebuild/platform-v1

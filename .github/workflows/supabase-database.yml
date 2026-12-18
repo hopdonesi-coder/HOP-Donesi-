@@ -1,0 +1,46 @@
+name: Supabase database checks
+
+on:
+  push:
+    branches:
+      - 'rebuild/**'
+  pull_request:
+    branches:
+      - main
+      - 'rebuild/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hop-database-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database:
+    name: Migration lint and RLS tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.7.0
+      - name: Start isolated local Supabase stack
+        run: supabase start
+      - name: Reset database and apply migrations
+        run: supabase db reset
+      - name: Lint database schema and functions
+        run: supabase db lint --schema public,app_private --fail-on error
+      - name: Run pgTAP database and RLS tests
+        run: supabase test db
+      - name: Stop local Supabase stack
+        if: always()
+        run: |
+          if command -v supabase >/dev/null 2>&1; then
+            supabase stop --no-backup
+          else
+            echo "Supabase CLI was not installed; no stack to stop."
+          fi
