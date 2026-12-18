@@ -1,9 +1,9 @@
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
-import Fastify from 'fastify';
+import Fastify, { type preHandlerHookHandler } from 'fastify';
 import { registerOrderRoutes } from './orders.js';
 
-export async function buildApp() {
+export async function buildApp(options: { authPreHandler?: preHandlerHookHandler } = {}) {
   const app = Fastify({
     logger: {
       level: process.env.LOG_LEVEL ?? 'info',
@@ -30,7 +30,7 @@ export async function buildApp() {
     reply.code(200).send({ status: 'ready', service: 'hop-api' }),
   );
 
-  await registerOrderRoutes(app);
+  await registerOrderRoutes(app, options.authPreHandler);
 
   return app;
 }
