@@ -3,11 +3,11 @@ name: Supabase database checks
 on:
   push:
     branches:
-      - "rebuild/**"
+      - 'rebuild/**'
   pull_request:
     branches:
       - main
-      - "rebuild/**"
+      - 'rebuild/**'
 
 permissions:
   contents: read
