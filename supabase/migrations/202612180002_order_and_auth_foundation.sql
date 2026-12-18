@@ -479,7 +479,7 @@ $$;
 
 revoke all on function public.create_multi_partner_order(
   uuid, public.payment_method, text, jsonb
-) from public;
+) from public, anon, authenticated;
 
 grant execute on function public.create_multi_partner_order(
   uuid, public.payment_method, text, jsonb
