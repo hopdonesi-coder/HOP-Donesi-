@@ -18,3 +18,13 @@
   --hop-danger: #C63352;
   --hop-gradient: linear-gradient(135deg, #8526C8 0%, #DB1678 100%);
 }
+
+/* Official HOP CLUB Brand Kit asset usage */
+.cj-logo{align-items:center;min-width:150px}
+.cj-logo img{display:block;width:154px;height:auto;max-height:48px;object-fit:contain;object-position:left center}
+.cj-cart-button{display:inline-flex;align-items:center;gap:8px}
+.cj-cart-button img{width:18px;height:18px;filter:brightness(0) invert(1)}
+.cj-search-wrap{position:relative}
+.cj-search-wrap>img{position:absolute;left:15px;top:40px;width:19px;height:19px;color:var(--hop-muted);z-index:1}
+.cj-search-wrap .cj-search{padding-left:44px}
+@media(max-width:760px){.cj-logo{min-width:130px}.cj-logo img{width:136px}}
