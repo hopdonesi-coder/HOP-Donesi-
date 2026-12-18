@@ -5,6 +5,7 @@
 **Grana:** `rebuild/platform-v1`
 
 ## Uključeno
+
 - Responsive HOP CLUB početni ekran.
 - Pretraga demo-partnera i artikala i filtriranje po kategorijama.
 - Lokalna demo-korpa sa povećanjem/smanjenjem količina.
@@ -12,6 +13,7 @@
 - Unos demo-adrese i informativni prikaz paketa START / PLUS / PREMIUM.
 
 ## Nije aktivno
+
 - Partneri i artikli su ilustrativni, nisu stvarna ponuda.
 - Nema stvarnih cijena, radnog vremena, udaljenosti niti procjene vremena dostave.
 - Korpa i adresa su samo lokalno stanje stranice; ništa se ne šalje na server.
@@ -19,6 +21,7 @@
 - Checkout je namjerno onemogućen do završetka API-ja, Supabase Auth-a, kataloga i provjere zone dostave.
 
 ## Pokretanje
+
 Iz korijena repozitorija:
 
 ```powershell
@@ -29,6 +32,7 @@ pnpm dev:customer
 Otvori `http://localhost:3000`.
 
 ## Sljedeće integracije
+
 1. Supabase Auth: registracija, prijava i profil.
 2. Katalog aktivnih partnera i artikala iz baze/API-ja.
 3. Server-side provjera zone, udaljenosti i dostupnosti dostave.
