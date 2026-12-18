@@ -1,7 +1,7 @@
 # HOP Donesi — Technical Context
 
 > **Status:** Active engineering reference  
-> **Version:** 1.0  
+> **Version:** 1.1  
 > **Last updated:** 2026-12-18  
 > **Repository:** `hopdonesi-coder/HOP-Donesi-`  
 > **Target branch:** `rebuild/platform-v1`  
@@ -91,7 +91,7 @@ Use Next.js Server Components for server-side data access and rendering where ap
 | Operating system       | Windows 10 supported                |
 | Containers             | Docker Desktop is not required      |
 
-Use the versions pinned by repository manifests and lockfiles as the actual dependency truth. The versions above are the current repository baseline, not permission to upgrade dependencies without reviewing compatibility and CI.
+Use the versions pinned by repository manifests and lockfiles as the actual dependency truth. The versions above are the current repository baseline, not permission to upgrade dependencies without reviewing compatibility and CI. The exact resolved dependency graph is committed in `/pnpm-lock.yaml`; `.npmrc` enables exact saves and Node engine enforcement. CI installs only with `pnpm install --frozen-lockfile`. Follow `/docs/engineering/dependency-policy.md` for dependency changes.
 
 ## 5. Data, domain, and API design
 
@@ -198,7 +198,9 @@ Before reporting a change complete:
 - Run `pnpm typecheck`.
 - Run `pnpm build` for affected applications/packages or the full workspace when feasible.
 - Run `pnpm format:check`.
-- Validate database migrations and RLS policies in a non-production environment.
+- Validate database migrations and RLS policies in an isolated non-production Supabase stack.
+- Run the repository Supabase workflow (`.github/workflows/supabase-database.yml`): migration reset, `supabase db lint --fail-on error`, and pgTAP tests under `supabase/tests/`.
+- Run the repository CI workflow (`.github/workflows/ci.yml`): architecture boundaries, formatting, typecheck, tests, build, and production dependency audit.
 - Review authorization, error handling, idempotency, and logging for sensitive workflows.
 - Update the relevant documentation and decision records.
 
@@ -245,6 +247,7 @@ When working in this repository:
 
 - `/AGENTS.md` — agent operating rules and approved product constraints.
 - `/README.md` — repository overview, workspace map, and getting started.
+- `/docs/engineering/dependency-policy.md` — dependency pinning and update policy.
 - `/docs/architecture/` — detailed architecture records.
 - `/supabase/migrations/` — actual database schema and policy history.
 - `/.env.example` — documented environment variable names; never place secrets here.
