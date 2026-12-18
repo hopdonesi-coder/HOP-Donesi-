@@ -18,9 +18,11 @@
 ## Orders
 - A customer basket may include products from multiple partners.
 - The API creates one parent order and one partner sub-order per partner.
+- Product prices, partner association, commission and delivery fee are derived from trusted database records, never browser payloads.
 - Partner preparation status is tracked independently; parent order aggregates progress.
 - Initial lifecycle: new, waiting for preparation, ready for pickup, in delivery, completed, cancelled.
 - Customer cancellation is allowed only before driver acceptance.
+- Order submission uses a customer-scoped idempotency key and a single database transaction.
 
 ## Payments and partner finance
 - Launch payment methods selected: cash on delivery and AirCash.

@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Typecheck and build workspace
+    name: Typecheck, test and build workspace
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -32,6 +32,8 @@ jobs:
           node-version-file: .node-version
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
+      - name: Test
+        run: pnpm test
       - name: Typecheck
         run: pnpm typecheck
       - name: Build

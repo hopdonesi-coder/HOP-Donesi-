@@ -1,6 +1,7 @@
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import Fastify from 'fastify';
+import { registerOrderRoutes } from './orders.js';
 
 export async function buildApp() {
   const app = Fastify({
@@ -10,6 +11,8 @@ export async function buildApp() {
     },
     trustProxy: true,
   });
+
+  app.decorateRequest('authContext', null);
 
   const origins = (process.env.CORS_ORIGIN ?? '')
     .split(',')
@@ -26,6 +29,8 @@ export async function buildApp() {
   app.get('/health/ready', async (_request, reply) =>
     reply.code(200).send({ status: 'ready', service: 'hop-api' }),
   );
+
+  await registerOrderRoutes(app);
 
   return app;
 }

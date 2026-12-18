@@ -184,12 +184,6 @@ as $$
   );
 $$;
 
-revoke all on schema app_private from public;
-revoke all on function public.handle_new_user() from public;
-revoke all on function app_private.is_partner_member(uuid) from public;
-revoke all on function app_private.can_read_order(uuid) from public;
-revoke all on function app_private.can_read_partner_order(uuid) from public;
-
 grant usage on schema app_private to authenticated;
 grant execute on function app_private.is_partner_member(uuid) to authenticated;
 grant execute on function app_private.can_read_order(uuid) to authenticated;
