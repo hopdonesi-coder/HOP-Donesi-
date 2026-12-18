@@ -1,5 +1,15 @@
 # HOP Donesi — Agent Operating Instructions
 
+## Mandatory technical context
+Before starting work, read [docs/architecture/TECHNICAL_CONTEXT.md](docs/architecture/TECHNICAL_CONTEXT.md). It is the central engineering reference for the approved hybrid architecture, technology responsibilities, security boundaries, data/API conventions, environments, deployment, quality gates, and Context7 usage.
+
+Use the Technical Context together with this file:
+- This file defines binding agent rules and approved product constraints.
+- The Technical Context explains the system architecture and implementation standards.
+- More specific approved specifications and decision-log entries take precedence for their respective product decisions.
+
+If repository code, manifests, migrations, tests, or deployment configuration differ from documentation, inspect the implementation and report the discrepancy; do not silently assume either is current.
+
 ## Product scope
 HOP Donesi is a delivery-only marketplace connecting customers, restaurants, stores, and drivers. Initial operations target Travnik and nearby settlements in Biljanska Dolina. The platform has five interfaces: HOP KUPAC, HOP PARTNER, HOP DRIVER, HOP ADMIN, and HOP WEB.
 
