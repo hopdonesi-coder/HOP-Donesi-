@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(17);
+select plan(18);
 
 insert into auth.users (id, email)
 values
@@ -245,9 +245,15 @@ select results_eq(
 );
 
 select is_empty(
-  $$select id from public.financial_ledger_entries
-    where order_id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$$,
+  $select id from public.financial_ledger_entries
+    where order_id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$,
   'customer cannot read financial ledger entries'
+);
+
+select is_empty(
+  $select id from public.audit_events
+    where resource_id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$,
+  'customer cannot read internal audit events'
 );
 
 -- Customer two must not see or alter customer one's order data.
@@ -285,11 +291,13 @@ select is_empty(
   'another customer cannot update the order'
 );
 
+set local request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
+
 select results_eq(
-  $$select status::text from public.orders
-    where id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$$,
-  array[]::text[],
-  'the other customer still cannot observe the protected order after update attempt'
+  $select status::text from public.orders
+    where id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'$,
+  array['new']::text[],
+  'the protected order remains unchanged after another customer update attempt'
 );
 
 -- A member of the partner can access only orders belonging to that partner.
