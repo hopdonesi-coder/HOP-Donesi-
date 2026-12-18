@@ -33,7 +33,7 @@ jobs:
       - name: Reset database and apply migrations
         run: supabase db reset
       - name: Lint database schema and functions
-        run: supabase db lint --fail-on error
+        run: supabase db lint --schema public,app_private --fail-on error
       - name: Run pgTAP database and RLS tests
         run: supabase test db
       - name: Stop local Supabase stack
