@@ -56,8 +56,6 @@ create index products_partner_availability_idx
   on public.products (partner_id, is_available);
 create index addresses_customer_idx
   on public.customer_addresses (customer_id, created_at desc);
-create index subscriptions_customer_status_idx
-  on public.customer_subscriptions (customer_id, status);
 
 create table public.subscription_plans (
   code text primary key check (code in ('START', 'PLUS', 'PREMIUM')),
@@ -92,6 +90,8 @@ create table public.customer_subscriptions (
 create unique index customer_one_active_subscription_idx
   on public.customer_subscriptions (customer_id)
   where status = 'active';
+create index subscriptions_customer_status_idx
+  on public.customer_subscriptions (customer_id, status);
 
 alter table public.delivery_zones enable row level security;
 alter table public.customer_addresses enable row level security;
